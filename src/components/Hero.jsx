@@ -96,7 +96,7 @@ export default function Hero({ ready }) {
       ref={rootRef}
       className="flex items-center relative overflow-hidden py-20 sm:py-24 lg:py-28 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)]"
     >
-      <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24 relative z-1">
+      <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24 relative z-1 text-center">
 
         {/* Name */}
         <h1
@@ -133,7 +133,7 @@ export default function Hero({ ready }) {
         </div>
 
         {/* Bio paragraph */}
-        <p data-hero="bio" className="text-ink-dim max-w-135 text-lg">
+        <p data-hero="bio" className="text-ink-dim max-w-135 mx-auto text-lg">
           Recent BCA graduate and Software Development Intern, currently working across MongoDB, Express,
           React and Node — turning academic foundations into real, working products.
         </p>

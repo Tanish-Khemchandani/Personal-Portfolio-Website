@@ -512,16 +512,13 @@ html.lenis body {
       color-mix(in srgb, var(--color-bg-raised) var(--glass-tint-c), transparent) 100%
     );
   border: 1px solid var(--glass-edge);
+  /* One plane. The inset depth shadows that used to tint a 12–24px band inside
+     every edge made the pane read as two surfaces — a lighter middle floating
+     in a darker frame. A single outer shadow and one lit top hairline keep the
+     card legible over the background without drawing that seam. */
   box-shadow:
     0 22px 55px -30px rgba(0, 0, 0, 0.7),
-    /* meniscus: lit top rim, softer reflection along the bottom */
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim),
-    /* the surface bending away from the light near each edge */
-    inset 0 12px 20px -16px var(--glass-depth),
-    inset 0 -14px 24px -18px var(--glass-depth),
-    inset 12px 0 22px -18px var(--glass-depth),
-    inset -12px 0 22px -18px var(--glass-depth);
+    inset 0 1px 0 var(--glass-rim);
   /* No backdrop blur on the panes. Every blurred card forces the compositor to
      re-filter its own rectangle on every frame the background moves, and with
      twenty-one of them over an animated canvas that was the bulk of the scroll
@@ -537,34 +534,7 @@ html.lenis body {
 .dark .glass-panel {
   box-shadow:
     0 26px 62px -30px rgba(0, 0, 0, 0.95),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim),
-    inset 0 12px 20px -16px var(--glass-depth),
-    inset 0 -14px 24px -18px var(--glass-depth),
-    inset 12px 0 22px -18px var(--glass-depth),
-    inset -12px 0 22px -18px var(--glass-depth);
-}
-/* rim: a hairline of light that runs the edge, brightest where it turns the
-   corner — the specular line a curved glass surface throws */
-.glass-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: linear-gradient(
-    158deg,
-    var(--glass-rim) 0%,
-    transparent 36%,
-    transparent 64%,
-    var(--glass-rim-dim) 100%
-  );
-  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-  mask-composite: exclude;
+    inset 0 1px 0 var(--glass-rim);
 }
 /* ---------- hero name: masked word entrance ----------
    Each word is its own inline-block inside a clip, so GSAP can pull it up from
@@ -587,38 +557,6 @@ html.lenis body {
   clip-path: inset(-0.6em -0.3em 0 -0.3em);
 }
 
-/* ---------- glass edge: the rim bends the page behind it ----------
-   A ring-only layer samples the backdrop, magnifies it (a transform scales the
-   filtered backdrop, so detail is pulled toward the edge) and softens it. The
-   middle of the pane is untouched, so the background only warps where it meets
-   the glass — the lens effect along the rim. The wrapper clips the magnified
-   ring back to the card's rounded shape. */
-.glass-edge {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-}
-.glass-edge::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 20px;
-  transform: scale(1.07);
-  transform-origin: center;
-  /* colour-matrix only — a gaussian blur on sixteen rims is the single most
-     expensive thing the compositor could do here, and the scale below already
-     provides the bend */
-  -webkit-backdrop-filter: saturate(175%) brightness(1.05);
-  backdrop-filter: saturate(175%) brightness(1.05);
-  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-  mask-composite: exclude;
-}
 
 /* hover: the pane rises and its edge firms up */
 .glass-panel:not(form):hover {
@@ -626,22 +564,12 @@ html.lenis body {
   border-color: var(--glass-edge-bright);
   box-shadow:
     0 32px 72px -30px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim),
-    inset 0 14px 22px -16px var(--glass-depth),
-    inset 0 -16px 26px -18px var(--glass-depth),
-    inset 14px 0 24px -18px var(--glass-depth),
-    inset -14px 0 24px -18px var(--glass-depth);
+    inset 0 1px 0 var(--glass-rim);
 }
 .dark .glass-panel:not(form):hover {
   box-shadow:
     0 36px 82px -32px rgba(0, 0, 0, 1),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim),
-    inset 0 14px 22px -16px var(--glass-depth),
-    inset 0 -16px 26px -18px var(--glass-depth),
-    inset 14px 0 24px -18px var(--glass-depth),
-    inset -14px 0 24px -18px var(--glass-depth);
+    inset 0 1px 0 var(--glass-rim);
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-panel:not(form):hover {
@@ -968,9 +896,6 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
    the lens has almost nothing to sample and the glow reads the same without the
    animation — dropping both is the single biggest scroll win on mobile. */
 @media (max-width: 767px) {
-  .glass-edge {
-    display: none;
-  }
   .glass-footer {
     --footer-wave: 230px;
   }

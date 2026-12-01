@@ -82,8 +82,6 @@ export default function Contact() {
       subtitle="Drop me a line — it lands straight in my inbox, and every message gets its own subject line so nothing gets lost."
     >
       <div className="glass-panel contact-card w-full max-w-2xl mx-auto rounded-[28px] p-6 sm:p-10 relative">
-        <span className="glass-edge" aria-hidden="true" />
-
         {status === "sent" ? (
           <div className="flex flex-col items-center text-center gap-5 py-6">
             <span className="contact-sent-mark" aria-hidden="true">

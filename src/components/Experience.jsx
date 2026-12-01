@@ -12,7 +12,6 @@ export default function Experience() {
               e.certificate ? "lg:grid-cols-[170px_1fr_200px]" : ""
             } gap-2 sm:gap-6 items-start`}
           >
-            <span className="glass-edge" aria-hidden="true" />
             <div className="font-mono text-[15px] text-ink-dim pt-0.5">{e.date}</div>
             <div>
               <div className="text-xl font-semibold mb-1">{e.role}</div>
