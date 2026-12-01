@@ -92,7 +92,6 @@ function drawReact(ctx, S, t, mini) {
 
 export default function ReactOrb({ size = 40, className = "" }) {
   const canvasRef = useRef(null);
-  const rafRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -116,14 +115,37 @@ export default function ReactOrb({ size = 40, className = "" }) {
       return;
     }
 
+    // The orb only runs while it is on screen and the tab is visible. A 26px
+    // canvas still costs a full rAF slot and a repaint every frame, and there
+    // are four of these scattered down the page.
+    let raf = 0;
+    let onScreen = false;
     const tick = () => {
       frame(performance.now() / 1000);
-      rafRef.current = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    rafRef.current = requestAnimationFrame(tick);
+    const start = () => {
+      if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+    io.observe(canvas);
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      stop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [size]);
 

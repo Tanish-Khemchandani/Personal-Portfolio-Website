@@ -61,14 +61,6 @@ html {
   html { scroll-padding-top: 5rem; }
 }
 
-/* Fix Vanta canvas overflowing viewport height on mobile */
-.vanta-canvas {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100vw !important;
-  max-height: 100vh !important;
-}
-
 /* Transparent scrollbar, site-wide: invisible track, accent-tinted thumb */
 ::-webkit-scrollbar {
   width: 10px;
@@ -475,12 +467,6 @@ html.lenis body {
   .splash-logo { opacity: 0; }
 }
 
-/* Roaming animated red border — travels around bordered cards */
-@property --roam-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
 /* ---------- glass surfaces ----------
    Liquid glass. The pane itself is nearly clear — no backdrop blur, just a wash
    of tint — and the work happens at the rim: a lit meniscus along the top
@@ -536,10 +522,10 @@ html.lenis body {
     inset 0 -14px 24px -18px var(--glass-depth),
     inset 12px 0 22px -18px var(--glass-depth),
     inset -12px 0 22px -18px var(--glass-depth);
-  /* a whisper of frost: enough to soften what sits behind the pane without
-     turning the cards into fog, and light enough to stay smooth while scrolling */
-  -webkit-backdrop-filter: blur(4px) saturate(150%) brightness(1.02);
-  backdrop-filter: blur(4px) saturate(150%) brightness(1.02);
+  /* No backdrop blur on the panes. Every blurred card forces the compositor to
+     re-filter its own rectangle on every frame the background moves, and with
+     twenty-one of them over an animated canvas that was the bulk of the scroll
+     cost. The pane is nearly clear anyway, so the frost was barely visible. */
   /* hover zoom: a long expo-out glide so the pane grows into place instead of
      snapping — the slow tail is what makes it feel liquid rather than clicky */
   transition:
@@ -686,25 +672,9 @@ html.lenis body {
     inset 0 -16px 26px -18px var(--glass-depth);
   transform: translateY(-6px) scale(1.04);
 }
-.roam-border::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: inherit;
-  padding: 4px;
-  background: conic-gradient(from var(--roam-angle), transparent 0%, #c90000 26%, transparent 48%, transparent 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: roam-rotate 3.5s linear infinite;
-  pointer-events: none;
-}
-@keyframes roam-rotate {
-  to { --roam-angle: 360deg; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .roam-border::before { animation: none; }
-}
+/* The roaming ring that used to live here was a conic-gradient repainted
+   through a mask on all fifteen bordered blocks, every frame, forever. The
+   static red glow above carries the same look at no per-frame cost. */
 
 /* ---------- footer wave mesh ----------
    A band along the bottom edge holding the dotted sea, so the page ends in a
@@ -1002,17 +972,11 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
    the lens has almost nothing to sample and the glow reads the same without the
    animation — dropping both is the single biggest scroll win on mobile. */
 @media (max-width: 767px) {
-  .glass-edge,
-  .roam-border::before {
+  .glass-edge {
     display: none;
   }
   .glass-footer {
     --footer-wave: 230px;
-  }
-  /* smaller radii cost less: phones keep the frost, not the full desktop blur */
-  .glass-panel {
-    -webkit-backdrop-filter: blur(3px) saturate(140%);
-    backdrop-filter: blur(3px) saturate(140%);
   }
   .glass-nav {
     -webkit-backdrop-filter: blur(16px) saturate(170%);

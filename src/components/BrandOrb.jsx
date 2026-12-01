@@ -8,7 +8,6 @@ import { drawMark, BRAND_CONFIGS } from "./orbEngine";
  */
 export default function BrandOrb({ mode, size = 40, className = "" }) {
   const canvasRef = useRef(null);
-  const rafRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -34,14 +33,35 @@ export default function BrandOrb({ mode, size = 40, className = "" }) {
       return;
     }
 
+    // Runs only while on screen and the tab is visible — see ReactOrb.
+    let raf = 0;
+    let onScreen = false;
     const tick = () => {
       frame(performance.now() / 1000);
-      rafRef.current = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    rafRef.current = requestAnimationFrame(tick);
+    const start = () => {
+      if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+    io.observe(canvas);
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      stop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [mode, size]);
 

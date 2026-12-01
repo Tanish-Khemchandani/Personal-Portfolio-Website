@@ -1,81 +1,35 @@
-import { useEffect, useRef, useState } from "react";
 import tkLogo from "../assets/tk-logo.png";
-
-function loadScriptOnce(src) {
-  return new Promise((resolve, reject) => {
-    if (document.querySelector(`script[src="${src}"]`)) {
-      resolve();
-      return;
-    }
-    const el = document.createElement("script");
-    el.src = src;
-    el.onload = () => resolve();
-    el.onerror = () => reject(new Error(`Failed to load ${src}`));
-    document.body.appendChild(el);
-  });
-}
 
 /**
  * Full-screen gate shown before anything else. The site (splash + main
- * content) only mounts once the visitor clicks this button. The background
- * is an animated red Vanta.NET particle network, loaded dynamically from
- * CDN so the main app bundle stays untouched by it.
+ * content) only mounts once the visitor clicks this button.
+ *
+ * The background is drawn in CSS: a red bloom on black with a masked dot field.
+ * It used to be a Vanta.NET scene pulled from a CDN, which meant three.js plus a
+ * second script had to download before the first screen could paint — and the
+ * scene threw on init and rendered nothing anyway.
  */
 export default function EntryGate({ onEnter }) {
-  const vantaHostRef = useRef(null);
-  const vantaEffectRef = useRef(null);
-  const [vantaReady, setVantaReady] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function initVanta() {
-      try {
-        await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js");
-        await loadScriptOnce("https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js");
-        if (cancelled || !vantaHostRef.current || !window.VANTA) return;
-        vantaEffectRef.current = window.VANTA.NET({
-          el: vantaHostRef.current,
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200.0,
-          minWidth: 200.0,
-          scale: 1.0,
-          scaleMobile: 1.0,
-          color: 0xc90000,
-          backgroundColor: 0x000000,
-          points: 6.0,        // fewer nodes (default is ~10)
-          maxDistance: 18.0,  // shorter connection reach — fewer lines per node
-          spacing: 22.0,      // wider grid spacing — nodes spread further apart
-        });
-        // Let the canvas draw a couple of frames before revealing it, so the
-        // fade-in never shows a blank/half-built first frame.
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          if (!cancelled) setVantaReady(true);
-        }));
-      } catch {
-        // CDN blocked/unreachable — the gate still works, just without the
-        // animated network background.
-      }
-    }
-
-    initVanta();
-    return () => {
-      cancelled = true;
-      if (vantaEffectRef.current) {
-        vantaEffectRef.current.destroy();
-        vantaEffectRef.current = null;
-      }
-    };
-  }, []);
-
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center bg-black overflow-hidden">
       <div
-        ref={vantaHostRef}
-        className="absolute inset-0 transition-opacity duration-700 ease-out"
-        style={{ opacity: vantaReady ? 1 : 0 }}
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 85% at 50% 112%, rgba(201,0,0,0.34) 0%, rgba(201,0,0,0.10) 38%, transparent 70%)," +
+            "radial-gradient(90% 65% at 50% -12%, rgba(201,0,0,0.16) 0%, transparent 62%), #000",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-45"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.32) 1px, transparent 1px)",
+          backgroundSize: "34px 34px",
+          WebkitMaskImage: "radial-gradient(62% 55% at 50% 50%, #000 0%, transparent 78%)",
+          maskImage: "radial-gradient(62% 55% at 50% 50%, #000 0%, transparent 78%)",
+        }}
       />
       <button
         type="button"
