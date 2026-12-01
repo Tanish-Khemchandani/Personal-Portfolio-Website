@@ -33,6 +33,12 @@ export const skills = [
 
 export const projects = [
   {
+    name: "CARTIVO — E-Commerce Storefront",
+    desc: "A full-stack online store: seven departments and brand stores across mobiles, fashion, electronics, appliances, grocery, home & beauty and furniture, with product pages and discounts, a cart and wishlist that work as a guest or behind an account, saved addresses, Cash-on-Delivery checkout with order history, and an admin dashboard behind it all. React storefront on a Node/Express REST API, deployed on Render.",
+    tags: ["React.js", "Vite", "Tailwind CSS", "Node.js / Express.js", "REST API"],
+    live: "https://cartivo-shop.onrender.com/",
+  },
+  {
     name: "TrueTransit Mobility",
     desc: "A production logistics and courier platform built for a live client through Arctis Digital agency — doorstep pickup booking, shipment tracking, and end-to-end e-commerce logistics pages, with a PHP + PHPMailer/SMTP contact form for business inquiries.",
     tags: ["PHP", "HTML", "Tailwind CSS", "JavaScript", "PHPMailer"],

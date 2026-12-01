@@ -21,6 +21,13 @@ function buildUniqueSubject(name) {
 
 const initialForm = { name: "", email: "", message: "" };
 
+/**
+ * Contact: a single pane of clear glass holding an editorial form — hairline
+ * underlines instead of boxes, mono micro-labels, an accent caret, and one solid
+ * accent button. The section header already carries the explainer, so the card
+ * stays quiet. On success the form is replaced by a confirmation, not a line of
+ * text under the button.
+ */
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
@@ -73,88 +80,123 @@ export default function Contact() {
       title="Contact"
       subtitle="Drop me a line below — it'll land straight in my inbox, and every message gets its own unique subject line so nothing gets lost in the shuffle."
     >
-      <form onSubmit={handleSubmit} className="glass-panel rounded-[32px] p-6 sm:p-8 max-w-140 flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="name" className="font-mono text-sm text-ink-dim">
-            NAME
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            value={form.name}
-            onChange={handleChange}
-            className="bg-bg-raised/60 border border-line rounded-md px-4 py-3 text-ink-dim text-base focus:outline-none focus:border-accent-dim transition-colors"
-            placeholder="Your name"
-          />
-        </div>
+      <div className="glass-panel contact-card rounded-[32px] p-6 sm:p-9 max-w-150 relative">
+        <span className="glass-edge" aria-hidden="true" />
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="font-mono text-sm text-ink-dim">
-            EMAIL
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            value={form.email}
-            onChange={handleChange}
-            className="bg-bg-raised/60 border border-line rounded-md px-4 py-3 text-ink-dim text-base focus:outline-none focus:border-accent-dim transition-colors"
-            placeholder="you@example.com"
-          />
-        </div>
+        {status === "sent" ? (
+          <div className="flex flex-col items-start gap-4 py-4">
+            <span className="contact-sent-mark" aria-hidden="true">
+              ✓
+            </span>
+            <div>
+              <p
+                className="text-2xl sm:text-3xl leading-tight mb-2"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                Message sent.
+              </p>
+              <p className="text-ink-dim text-base max-w-110">
+                Thanks for reaching out — it's in my inbox and I'll get back to you soon.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              className="contact-ghost font-mono text-sm"
+            >
+              Send another
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <label className="contact-field">
+                <span className="contact-label">Name</span>
+                <input
+                  name="name"
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={handleChange}
+                  className="contact-input"
+                  placeholder="Your name"
+                  autoComplete="name"
+                />
+              </label>
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="message" className="font-mono text-sm text-ink-dim">
-            MESSAGE
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            required
-            rows={5}
-            value={form.message}
-            onChange={handleChange}
-            className="bg-bg-raised/60 border border-line rounded-md px-4 py-3 text-ink-dim text-base focus:outline-none focus:border-accent-dim transition-colors resize-none"
-            placeholder="What's on your mind?"
-          />
-        </div>
+              <label className="contact-field">
+                <span className="contact-label">Email</span>
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={handleChange}
+                  className="contact-input"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                />
+              </label>
+            </div>
 
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="glitch-btn font-mono text-base disabled:opacity-60 self-start"
-        >
-          <span className="glitch-btn__top" aria-hidden="true">
-            {status === "sending" ? "Sending…" : "Send message"}
-          </span>
-          <span className="glitch-btn__bottom" aria-hidden="true">
-            {status === "sending" ? "Sending…" : "Send message"}
-          </span>
-          <span className="relative z-10">{status === "sending" ? "Sending…" : "Send message"}</span>
-        </button>
+            <label className="contact-field">
+              <span className="contact-label">Message</span>
+              <textarea
+                name="message"
+                required
+                rows={4}
+                value={form.message}
+                onChange={handleChange}
+                className="contact-input contact-textarea"
+                placeholder="What's on your mind?"
+              />
+            </label>
 
-        {status === "sent" && (
-          <p className="text-base text-accent font-mono">Sent — thanks, I'll get back to you soon.</p>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+              <button type="submit" disabled={status === "sending"} className="contact-send">
+                <span>{status === "sending" ? "Sending…" : "Send message"}</span>
+                <svg
+                  className="contact-send__arrow"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h13M12 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <p className="contact-note">
+                {isConfigured ? (
+                  <>Straight to <span className="text-accent">{contact.email}</span></>
+                ) : (
+                  <>
+                    Opens your mail app, addressed to{" "}
+                    <a href={`mailto:${contact.email}`} className="text-accent underline">
+                      {contact.email}
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+
+            {status === "error" && (
+              <p role="alert" className="text-sm font-mono text-accent">
+                Something went wrong. Please try again, or email me directly at{" "}
+                <a href={`mailto:${contact.email}`} className="underline">
+                  {contact.email}
+                </a>
+                .
+              </p>
+            )}
+          </form>
         )}
-        {status === "error" && (
-          <p className="text-base text-accent font-mono">
-            Something went wrong. Please try again, or email directly at{" "}
-            <a href={`mailto:${contact.email}`} className="underline">
-              {contact.email}
-            </a>
-            .
-          </p>
-        )}
-        {!isConfigured && (
-          <p className="text-sm text-ink-dim font-mono max-w-120">
-            Direct sending isn't configured yet — submitting will open your email client instead. See README for
-            EmailJS setup to enable in-page sending.
-          </p>
-        )}
-      </form>
+      </div>
     </Section>
   );
 }

@@ -7,6 +7,7 @@ export default function Projects() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {projects.map((p, i) => (
           <div key={i} className="relative glass-panel rounded-[32px] p-6 transition-all roam-border">
+            <span className="glass-edge" aria-hidden="true" />
             <h3 className="text-lg font-semibold mb-2 pr-20">{p.name}</h3>
             <p className="text-ink-dim text-base mb-4">{p.desc}</p>
             <div className="flex gap-1.5 flex-wrap mb-4">

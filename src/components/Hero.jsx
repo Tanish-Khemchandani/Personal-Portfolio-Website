@@ -3,33 +3,91 @@ import gsap from "gsap";
 import BlurCycle from "./BlurCycle";
 
 const phrases = ["MERN Stack.", "Perfection.", "Creativity."];
+const NAME = "Tanish Khemchandani";
 
 /**
- * Hero: the name is plain, solid type in the Didot stack (Bodoni Moda is the
- * free Didone fallback on machines without Didot installed) — no canvas, no
- * particles, nothing behind it. Badge, kicker, bio and CTA enter on one GSAP
- * timeline once the splash clears.
+ * Hero: the name is set in the Didot stack (Bodoni Moda is the free Didone
+ * fallback on machines without Didot installed) — no canvas, no particles,
+ * nothing behind it.
+ *
+ * Entrance: an editorial type reveal rather than a slide-in. Each word rises
+ * out of its own clipping mask, so the letters appear to be pulled up from
+ * behind the line of type; at the same time the headline's tracking opens wide
+ * and squeezes back down to its resting setting, and a red bloom behind the
+ * glyphs fades out as they land. The kicker, bio and CTA follow in the same
+ * mask language.
  */
 export default function Hero({ ready }) {
   const rootRef = useRef(null);
+  const timelineRef = useRef(null);
 
+  // Build the entrance on mount, paused at 0. Creating the `from` tweens applies
+  // their start values immediately, and a layout effect runs before the browser
+  // paints — which is what stops the hero flashing its finished state while the
+  // splash is still up and then snapping back to the start of the animation.
+  // The reveal itself only plays once, on `ready`.
   useLayoutEffect(() => {
-    if (!ready) return;
-
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
     const ctx = gsap.context(() => {
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .from('[data-hero="badge"]', { opacity: 0, y: -10, filter: "blur(8px)", duration: 0.55 }, 0.1)
-        .from('[data-hero="kicker"]', { opacity: 0, y: 26, filter: "blur(10px)", duration: 0.8 }, 0.5)
-        .from('[data-hero="bio"]', { opacity: 0, y: 20, filter: "blur(8px)", duration: 0.7 }, 0.72)
-        .from('[data-hero="cta"]', { opacity: 0, y: 16, filter: "blur(6px)", duration: 0.65 }, 0.88);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+      timelineRef.current = tl;
+
+      // words are pulled up from behind their mask
+      tl.from(
+        ".hero-word",
+        { yPercent: 118, duration: 1.15, stagger: 0.09 },
+        0,
+      )
+        // the setting itself: wide tracking squeezing back to the resting fit
+        .from(
+          '[data-hero="name"]',
+          {
+            letterSpacing: "0.055em",
+            duration: 1.5,
+            ease: "power3.out",
+            // hand tracking back to the stylesheet: GSAP resolves em to px, and
+            // an inline px value would stop the name tracking with the fluid
+            // font-size once the window is resized
+            clearProps: "letterSpacing",
+          },
+          0,
+        )
+        // a red bloom that burns off as the type lands
+        .from(
+          '[data-hero="name"]',
+          {
+            textShadow: "0 0 70px rgba(201,0,0,0.8), 0 0 24px rgba(201,0,0,0.45)",
+            duration: 1.6,
+            ease: "power2.out",
+            clearProps: "textShadow",
+          },
+          0,
+        )
+        .from(".hero-kicker-mask > *", { yPercent: 112, duration: 1.05, ease: "expo.out" }, 0.5)
+        .from(
+          '[data-hero="bio"]',
+          { opacity: 0, y: 18, filter: "blur(8px)", duration: 0.9, ease: "power2.out", clearProps: "filter" },
+          0.75,
+        )
+        .from(
+          '[data-hero="cta"]',
+          { opacity: 0, y: 22, scale: 0.96, duration: 0.9, ease: "power3.out" },
+          0.95,
+        );
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      timelineRef.current = null;
+      ctx.revert();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!ready) return;
+    timelineRef.current?.play(0);
   }, [ready]);
 
   return (
@@ -40,38 +98,38 @@ export default function Hero({ ready }) {
     >
       <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24 relative z-1">
 
-        {/* Status badge */}
-        <div data-hero="badge" className="mb-7 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-bg-raised/30 px-4 py-2 font-mono text-[11px] sm:text-xs tracking-[0.14em] text-accent">
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-accent eyebrow-dot shrink-0"
-              style={{ boxShadow: "0 0 10px var(--color-accent)" }}
-            />
-            OPEN TO FULL-TIME OPPORTUNITIES
-          </span>
-        </div>
-
         {/* Name */}
         <h1
-          className="font-bold leading-[1.02] tracking-[-0.02em] mb-4"
+          data-hero="name"
+          aria-label={NAME}
+          className="font-medium leading-[1.02] tracking-[-0.015em] mb-4"
           style={{ fontSize: "clamp(36px,6.6vw,96px)", fontFamily: "var(--font-name)" }}
         >
-          Tanish Khemchandani
+          <span className="hero-mask">
+            <span className="hero-word" aria-hidden="true">
+              Tanish
+            </span>{" "}
+            <span className="hero-word" aria-hidden="true">
+              Khemchandani
+            </span>
+          </span>
         </h1>
 
         {/* "builds with" line */}
-        <div
-          data-hero="kicker"
-          className="font-medium text-ink-dim leading-[1.05] tracking-tight mb-5"
-          style={{ fontSize: "clamp(26px,5vw,62px)", fontFamily: "var(--font-heading)" }}
-        >
-          builds with{" "}
-          <span
-            className="text-accent font-bold"
-            style={{ fontFamily: "var(--font-splash)", letterSpacing: "0.03em" }}
+        <div className="hero-kicker-mask">
+          <div
+            data-hero="kicker"
+            className="font-medium text-ink-dim leading-[1.05] tracking-tight mb-5"
+            style={{ fontSize: "clamp(26px,5vw,62px)", fontFamily: "var(--font-heading)" }}
           >
-            <BlurCycle phrases={phrases} interval={2600} />
-          </span>
+            builds with{" "}
+            <span
+              className="text-accent font-bold"
+              style={{ fontFamily: "var(--font-splash)", letterSpacing: "0.03em" }}
+            >
+              <BlurCycle phrases={phrases} interval={2600} />
+            </span>
+          </div>
         </div>
 
         {/* Bio paragraph */}

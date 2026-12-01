@@ -1,6 +1,7 @@
 import { contact } from "../data";
 import ReactOrb from "./ReactOrb";
 import BrandOrb from "./BrandOrb";
+import WaveMesh from "./WaveMesh";
 import tkLogo from "../assets/tk-logo.png";
 
 const sections = [
@@ -13,12 +14,27 @@ const sections = [
   "contact",
 ];
 
+// The slab is the same colour in both themes, so the sea is too: pale dots with
+// the accent on the crests. (WaveMesh re-initialises when this array's identity
+// changes, so it stays module-level.)
+const WAVE_COLORS = ["#150a0c", "#dcbebe", "#c90000"];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-1 glass-footer">
-      <div className="w-full px-6 sm:px-10 lg:px-16 pt-14 pb-8 sm:pt-16">
+    <footer className="relative z-1 glass-footer overflow-hidden">
+      {/* The page ends in a rolling sea of dots. The canvas is transparent, so the
+          frosted glass slab and the red fluid keep showing between the dots; the
+          band is masked to fade in from above so it never collides with the links. */}
+      <WaveMesh
+        colors={WAVE_COLORS}
+        crests
+        transparent
+        fit
+        className="footer-wave pointer-events-none z-0"
+      />
+      <div className="relative z-1 w-full px-6 sm:px-10 lg:px-16 pt-30 pb-[calc(1.5rem+var(--footer-wave))] sm:pt-34">
         <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1.1fr]">
           {/* Brand + intro */}
           <div>

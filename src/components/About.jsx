@@ -5,6 +5,7 @@ export default function About() {
   return (
     <Section id="about" num="01" title="About">
       <div className="glass-panel rounded-[32px] p-7 sm:p-9">
+        <span className="glass-edge" aria-hidden="true" />
         <p className="text-ink-dim text-lg max-w-160 leading-[1.8]">
           I hold a <strong className="text-ink font-semibold">Bachelor of Computer Applications</strong> from
           <b> The Maharaja Sayajirao University of Baroda</b>, and I'm currently working as a{" "}

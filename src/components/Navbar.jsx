@@ -56,7 +56,7 @@ export default function Navbar() {
               onThemeChange={() => toggleTheme()}
               variant="circle"
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-full border border-line text-ink-dim hover:text-accent hover:border-accent-dim transition-colors shrink-0"
+              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full border border-line text-ink-dim hover:text-accent hover:border-accent-dim transition-colors shrink-0"
             />
             <a
               href="#contact"
@@ -78,7 +78,7 @@ export default function Navbar() {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className={`nav-hamburger-icon ${open ? "is-open" : ""} lg:hidden w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-full border border-line text-ink-dim hover:text-accent hover:border-accent-dim transition-colors shrink-0`}
+              className={`nav-hamburger-icon ${open ? "is-open" : ""} lg:hidden w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full border border-line text-ink-dim hover:text-accent hover:border-accent-dim transition-colors shrink-0`}
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>

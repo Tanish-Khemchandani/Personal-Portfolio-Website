@@ -24,9 +24,17 @@ export default function useSmoothScroll(enabled) {
   useEffect(() => {
     if (!enabled) return;
 
-    // Heavier glide on purpose: a longer tail and a slightly damped wheel so each
-    // notch moves less and the page keeps travelling after the input stops.
-    const lenis = new Lenis({ duration: 1.65, smoothWheel: true, wheelMultiplier: 0.85 });
+    // A hard follow rather than a floaty glide: `lerp` tracks the wheel with a
+    // constant, short catch-up instead of easing over a fixed duration, so every
+    // notch lands almost immediately with just enough trail to feel smooth. It
+    // also removes the long tail a duration-based curve leaves behind, which is
+    // what made fast flicks feel like they kept coasting after you stopped.
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
+    });
 
     const tick = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -59,7 +67,8 @@ export default function useSmoothScroll(enabled) {
       // (the navbar gap) from the target. Landing exactly there puts the section
       // top just inside the scrollspy's own offset, so the nav highlights the
       // section you jumped to instead of the one before it.
-      lenis.scrollTo(target, { duration: 1.5 });
+      // a shorter hop: the same firmness as the wheel, just a longer distance
+      lenis.scrollTo(target, { duration: 1.1 });
       window.history.pushState(null, "", hash);
     };
 

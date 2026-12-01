@@ -44,9 +44,16 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis owns the scroll. Native smooth scrolling on top of it runs two
+     interpolators over the same wheel events and is exactly what makes fast
+     scrolling feel like it stutters. */
+  scroll-behavior: auto;
   transition: background 0.3s ease;
   scroll-padding-top: 4rem;
+  /* stop iOS from inflating type in landscape and keep taps from flashing grey */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scrollbar-width: thin; /* Firefox */
   scrollbar-color: color-mix(in srgb, var(--color-accent) 55%, transparent) transparent;
 }
@@ -529,12 +536,17 @@ html.lenis body {
     inset 0 -14px 24px -18px var(--glass-depth),
     inset 12px 0 22px -18px var(--glass-depth),
     inset -12px 0 22px -18px var(--glass-depth);
-  -webkit-backdrop-filter: saturate(160%) brightness(var(--glass-bright));
-  backdrop-filter: saturate(160%) brightness(var(--glass-bright));
+  /* a whisper of frost: enough to soften what sits behind the pane without
+     turning the cards into fog, and light enough to stay smooth while scrolling */
+  -webkit-backdrop-filter: blur(4px) saturate(150%) brightness(1.02);
+  backdrop-filter: blur(4px) saturate(150%) brightness(1.02);
+  /* hover zoom: a long expo-out glide so the pane grows into place instead of
+     snapping — the slow tail is what makes it feel liquid rather than clicky */
   transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s ease,
-    border-color 0.5s ease;
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.6s ease;
+  transform-origin: center;
 }
 .dark .glass-panel {
   box-shadow:
@@ -568,6 +580,60 @@ html.lenis body {
   mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
   mask-composite: exclude;
 }
+/* ---------- hero name: masked word entrance ----------
+   Each word is its own inline-block inside a clip, so GSAP can pull it up from
+   behind the line of type without breaking kerning. */
+/* The clip the words rise out of. clip-path instead of overflow: the top and
+   sides are allowed to bleed, so the didone's ascenders are never shaved — only
+   everything below the baseline box is hidden, which is exactly where the words
+   start from. No padding, so the line height does not change. */
+.hero-mask {
+  display: block;
+  clip-path: inset(-0.6em -0.3em 0 -0.3em);
+}
+.hero-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-kicker-mask {
+  display: block;
+  clip-path: inset(-0.6em -0.3em 0 -0.3em);
+}
+
+/* ---------- glass edge: the rim bends the page behind it ----------
+   A ring-only layer samples the backdrop, magnifies it (a transform scales the
+   filtered backdrop, so detail is pulled toward the edge) and softens it. The
+   middle of the pane is untouched, so the background only warps where it meets
+   the glass — the lens effect along the rim. The wrapper clips the magnified
+   ring back to the card's rounded shape. */
+.glass-edge {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glass-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 20px;
+  transform: scale(1.07);
+  transform-origin: center;
+  /* colour-matrix only — a gaussian blur on sixteen rims is the single most
+     expensive thing the compositor could do here, and the scale below already
+     provides the bend */
+  -webkit-backdrop-filter: saturate(175%) brightness(1.05);
+  backdrop-filter: saturate(175%) brightness(1.05);
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  mask-composite: exclude;
+}
+
 /* hover: the pane rises and its edge firms up */
 .glass-panel:not(form):hover {
   transform: translateY(-6px) scale(1.04);
@@ -607,7 +673,8 @@ html.lenis body {
     inset 0 -1px 0 var(--glass-rim-dim),
     inset 0 12px 20px -16px var(--glass-depth),
     inset 0 -14px 24px -18px var(--glass-depth);
-  transition: box-shadow 0.5s ease, transform 0.5s cubic-bezier(.22,1,.36,1);
+  transition: box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
 }
 .roam-border:hover {
   box-shadow:
@@ -639,6 +706,35 @@ html.lenis body {
   .roam-border::before { animation: none; }
 }
 
+/* ---------- footer wave mesh ----------
+   A band along the bottom edge holding the dotted sea, so the page ends in a
+   horizon instead of a hard cut. The height is a variable because the footer's
+   own bottom padding has to reserve exactly this much room. */
+.glass-footer {
+  --footer-wave: clamp(260px, 34vh, 420px);
+  /* One solid slab for both themes. A warm near-black is the only kind of
+     colour that can do that job: under the black page it reads as a panel that
+     sits a shade above the background, and under the white page it reads as a
+     deliberate dark band closing the site — the same red that carries the site
+     in both themes sits on top of either without changing. */
+  --footer-solid: #150a0c;
+  /* The slab is dark in both themes, so the ink that lands on it is fixed to
+     the dark theme's values instead of following the page. */
+  --color-ink-dim: #f2f2f2;
+  --color-line: color-mix(in srgb, #ffffff 14%, transparent);
+  --glass-edge: color-mix(in srgb, #ffffff 14%, transparent);
+}
+.footer-wave {
+  /* set here, not with utilities: the component's own `relative` class would
+     otherwise win the position race and the field would sit in the flow */
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--footer-wave);
+  /* fade the far edge into the slab so the sea has no top seam */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+}
+
 /* ---------- footer: a slab of clear glass ----------
    The whole footer is one pane of transparent glass sitting on the page, so the
    black hole and stars keep moving behind its links. Its top edge is masked: the
@@ -651,18 +747,11 @@ html.lenis body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-bg-raised) 5%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg-raised) 12%, transparent) 55%,
-    color-mix(in srgb, var(--color-bg-raised) 18%, transparent) 100%
-  );
-  border-top: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: saturate(155%) brightness(1.02);
-  backdrop-filter: saturate(155%) brightness(1.02);
-  box-shadow: inset 0 1px 0 var(--glass-rim);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.45) 44px, #000 130px);
-  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.45) 44px, #000 130px);
+  background: var(--footer-solid);
+  /* the slab fades up out of the page instead of starting on a hard line: the
+     solid colour is fully opaque by 120px, which is where the content starts */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 48px, #000 120px);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 48px, #000 120px);
 }
 
 /* ---------- glass navbar ----------
@@ -673,13 +762,14 @@ html.lenis body {
   isolation: isolate;
   background: linear-gradient(
     120deg,
-    color-mix(in srgb, var(--color-bg-raised) 46%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg-raised) 28%, transparent) 55%,
-    color-mix(in srgb, var(--color-bg-raised) 40%, transparent) 100%
+    color-mix(in srgb, var(--color-bg-raised) 34%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-raised) 18%, transparent) 55%,
+    color-mix(in srgb, var(--color-bg-raised) 28%, transparent) 100%
   );
   border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: saturate(160%) brightness(var(--glass-bright));
-  backdrop-filter: saturate(160%) brightness(var(--glass-bright));
+  /* a real frosted bar: heavy blur so whatever scrolls under it melts away */
+  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(180%) brightness(1.04);
   box-shadow:
     0 20px 52px -26px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 var(--glass-rim),
@@ -707,9 +797,9 @@ html.lenis body {
   border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
   border-radius: 2em;
   /* dark mode default — overridden for light mode below */
-  background: color-mix(in srgb, #000000 42%, transparent);
-  -webkit-backdrop-filter: saturate(150%);
-  backdrop-filter: saturate(150%);
+  background: color-mix(in srgb, #000000 38%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
   font-size: 0.88rem;
   font-weight: 600;
   grid-auto-flow: column;
@@ -742,8 +832,8 @@ html.lenis body {
     inset 0 1px 0 rgba(255, 255, 255, 0.42),
     inset 0 -0.3em 0.7em -0.35em rgba(0, 0, 0, 0.35),
     0 0.3em 1em -0.45em rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: saturate(175%) brightness(1.08);
-  backdrop-filter: saturate(175%) brightness(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(175%) brightness(1.08);
+  backdrop-filter: blur(14px) saturate(175%) brightness(1.08);
   transform: translateX(calc(var(--pos) * 100%));
   transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
 }
@@ -894,4 +984,182 @@ html.lenis body {
 }
 html[data-magicui-theme-vt="active"]::view-transition-old(root) {
   animation: none;
+}
+
+/* ---------- touch devices: no stuck hover states ----------
+   A tap leaves :hover applied until the next tap, which used to keep a card
+   lifted and zoomed. The lift only belongs on a real pointer. */
+@media (hover: none) {
+  .glass-panel:not(form):hover,
+  .roam-border:hover {
+    transform: none;
+  }
+}
+
+/* ---------- phones: cheaper surfaces ----------
+   The rim lens is a backdrop-filter per card and the roaming ring repaints a
+   conic gradient every frame. On a phone the cards are nearly full-bleed, so
+   the lens has almost nothing to sample and the glow reads the same without the
+   animation — dropping both is the single biggest scroll win on mobile. */
+@media (max-width: 767px) {
+  .glass-edge,
+  .roam-border::before {
+    display: none;
+  }
+  .glass-footer {
+    --footer-wave: 230px;
+  }
+  /* smaller radii cost less: phones keep the frost, not the full desktop blur */
+  .glass-panel {
+    -webkit-backdrop-filter: blur(3px) saturate(140%);
+    backdrop-filter: blur(3px) saturate(140%);
+  }
+  .glass-nav {
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+  }
+}
+
+/* ---------- contact form ----------
+   Hairline fields on clear glass: no boxes, just a rule under each answer that
+   lights up in the accent while you type. The label above it is a mono
+   micro-caption, so the form reads like a form on a printed page rather than a
+   stack of inputs. */
+/* a form should not move under the pointer: out-specifies the panel's hover
+   lift (which is .glass-panel:not(form):hover) */
+.glass-panel.contact-card:hover {
+  transform: none;
+  border-color: var(--glass-edge);
+}
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-dim);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+.contact-field:focus-within .contact-label {
+  opacity: 1;
+  color: var(--color-accent);
+}
+.contact-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  padding: 0.75rem 0 0.65rem;
+  color: var(--color-ink-dim);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  caret-color: var(--color-accent);
+  transition: border-color 0.35s ease, background-color 0.35s ease;
+}
+.contact-input::placeholder {
+  color: color-mix(in srgb, var(--color-ink-dim) 32%, transparent);
+}
+.contact-input:hover {
+  border-bottom-color: color-mix(in srgb, var(--color-ink-dim) 30%, transparent);
+}
+.contact-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-bg-raised) 26%, transparent);
+}
+.contact-textarea {
+  resize: none;
+  min-height: 5.5rem;
+  line-height: 1.65;
+}
+
+.contact-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid color-mix(in srgb, #ffffff 16%, transparent);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 12px 32px -14px color-mix(in srgb, var(--color-accent) 80%, transparent);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease,
+    background-color 0.3s ease, opacity 0.3s ease;
+}
+.contact-send:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--color-accent-dim);
+  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--color-accent) 90%, transparent);
+}
+.contact-send:active:not(:disabled) {
+  transform: translateY(0);
+}
+.contact-send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.contact-send__arrow {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-send:hover:not(:disabled) .contact-send__arrow {
+  transform: translateX(3px);
+}
+
+.contact-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-ink-dim) 58%, transparent);
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+.contact-sent-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  box-shadow: 0 0 32px -6px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.contact-ghost {
+  padding: 0.4rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink-dim) 30%, transparent);
+  background: none;
+  color: var(--color-ink-dim);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.contact-ghost:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Keep a long headline word from blowing out the layout on very narrow screens. */
+@media (max-width: 420px) {
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
 }

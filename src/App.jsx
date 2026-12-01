@@ -11,7 +11,7 @@ import Certifications from "./components/Certifications";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import BlackHoleBackground from "./components/BlackHoleBackground";
+import FluidFieldBackground from "./components/FluidFieldBackground";
 import useSmoothScroll from "./useSmoothScroll";
 
 function App() {
@@ -19,8 +19,10 @@ function App() {
   const [showSplash, setShowSplash] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
 
-  // Smooth scrolling starts with the site itself, i.e. once the splash is gone.
-  useSmoothScroll(heroReady);
+  // Smooth scrolling is on from the moment the visitor enters, not only after
+  // the splash clears — the wheel is damped before the first section is even
+  // reachable, so there is no switch mid-page.
+  useSmoothScroll(entered);
 
   useEffect(() => {
     if (!entered) return;
@@ -47,15 +49,7 @@ function App() {
   return (
     <>
       {showSplash && <Splash />}
-      <BlackHoleBackground
-        centre={{ voidX: 50, voidY: 50, voidRadius: 50 }}
-        colors={["#C90000"]}
-        outerRadius={64}
-        particleSize={1}
-        orbitSpeed={1}
-        tilt={11}
-        tiltSideway={161}
-      />
+      <FluidFieldBackground />
       <Navbar />
       <Hero ready={heroReady} />
       <About />
