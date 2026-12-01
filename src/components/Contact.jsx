@@ -22,11 +22,11 @@ function buildUniqueSubject(name) {
 const initialForm = { name: "", email: "", message: "" };
 
 /**
- * Contact: a single pane of clear glass holding an editorial form — hairline
- * underlines instead of boxes, mono micro-labels, an accent caret, and one solid
- * accent button. The section header already carries the explainer, so the card
- * stays quiet. On success the form is replaced by a confirmation, not a line of
- * text under the button.
+ * Contact: the one section that sits on the centre line. The header, the pane
+ * and the button all share it, so the page closes on a single column instead of
+ * a left-aligned block. Fields are filled blocks rather than the hairline
+ * underlines used before — they hold their shape over the moving background,
+ * and the accent ring on focus is the only loud thing in the section.
  */
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
@@ -78,13 +78,14 @@ export default function Contact() {
       id="contact"
       num="07"
       title="Contact"
-      subtitle="Drop me a line below — it'll land straight in my inbox, and every message gets its own unique subject line so nothing gets lost in the shuffle."
+      center
+      subtitle="Drop me a line — it lands straight in my inbox, and every message gets its own subject line so nothing gets lost."
     >
-      <div className="glass-panel contact-card rounded-[32px] p-6 sm:p-9 max-w-150 relative">
+      <div className="glass-panel contact-card w-full max-w-2xl mx-auto rounded-[28px] p-6 sm:p-10 relative">
         <span className="glass-edge" aria-hidden="true" />
 
         {status === "sent" ? (
-          <div className="flex flex-col items-start gap-4 py-4">
+          <div className="flex flex-col items-center text-center gap-5 py-6">
             <span className="contact-sent-mark" aria-hidden="true">
               ✓
             </span>
@@ -95,7 +96,7 @@ export default function Contact() {
               >
                 Message sent.
               </p>
-              <p className="text-ink-dim text-base max-w-110">
+              <p className="text-ink-dim text-base max-w-110 mx-auto">
                 Thanks for reaching out — it's in my inbox and I'll get back to you soon.
               </p>
             </div>
@@ -108,8 +109,8 @@ export default function Contact() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <label className="contact-field">
                 <span className="contact-label">Name</span>
                 <input
@@ -144,7 +145,7 @@ export default function Contact() {
               <textarea
                 name="message"
                 required
-                rows={4}
+                rows={5}
                 value={form.message}
                 onChange={handleChange}
                 className="contact-input contact-textarea"
@@ -152,41 +153,41 @@ export default function Contact() {
               />
             </label>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-              <button type="submit" disabled={status === "sending"} className="contact-send">
-                <span>{status === "sending" ? "Sending…" : "Send message"}</span>
-                <svg
-                  className="contact-send__arrow"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h13M12 5l7 7-7 7" />
-                </svg>
-              </button>
+            <button type="submit" disabled={status === "sending"} className="contact-send">
+              <span>{status === "sending" ? "Sending…" : "Send message"}</span>
+              <svg
+                className="contact-send__arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h13M12 5l7 7-7 7" />
+              </svg>
+            </button>
 
-              <p className="contact-note">
-                {isConfigured ? (
-                  <>Straight to <span className="text-accent">{contact.email}</span></>
-                ) : (
-                  <>
-                    Opens your mail app, addressed to{" "}
-                    <a href={`mailto:${contact.email}`} className="text-accent underline">
-                      {contact.email}
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
+            <p className="contact-note">
+              {isConfigured ? (
+                <>
+                  Straight to <span className="text-accent">{contact.email}</span>
+                </>
+              ) : (
+                <>
+                  Opens your mail app, addressed to{" "}
+                  <a href={`mailto:${contact.email}`} className="text-accent underline">
+                    {contact.email}
+                  </a>
+                </>
+              )}
+            </p>
 
             {status === "error" && (
-              <p role="alert" className="text-sm font-mono text-accent">
+              <p role="alert" className="text-sm font-mono text-accent text-center">
                 Something went wrong. Please try again, or email me directly at{" "}
                 <a href={`mailto:${contact.email}`} className="underline">
                   {contact.email}

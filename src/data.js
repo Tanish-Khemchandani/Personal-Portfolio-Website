@@ -48,7 +48,7 @@ export const projects = [
     name: "Agency Landing Page",
     desc: "A responsive agency-style landing page built during my Web Development internship at Param Group of Companies — reusable UI components with modern, responsive layout and styling techniques.",
     tags: ["React.js", "Tailwind CSS", "Vite"],
-    github: "https://github.com/Tanish-Khemchandani/Agency-Landing-Page",
+    live: "https://agencybytanish.pages.dev/",
   },
   {
     name: "This Portfolio Website",

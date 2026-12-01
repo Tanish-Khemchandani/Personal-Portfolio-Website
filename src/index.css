@@ -622,7 +622,7 @@ html.lenis body {
 
 /* hover: the pane rises and its edge firms up */
 .glass-panel:not(form):hover {
-  transform: translateY(-6px) scale(1.04);
+  transform: translateY(-4px) scale(1.02);
   border-color: var(--glass-edge-bright);
   box-shadow:
     0 32px 72px -30px rgba(0, 0, 0, 0.8),
@@ -670,7 +670,7 @@ html.lenis body {
     inset 0 -1px 0 var(--glass-rim-dim),
     inset 0 14px 22px -16px var(--glass-depth),
     inset 0 -16px 26px -18px var(--glass-depth);
-  transform: translateY(-6px) scale(1.04);
+  transform: translateY(-4px) scale(1.02);
 }
 /* The roaming ring that used to live here was a conic-gradient repainted
    through a mask on all fifteen bordered blocks, every frame, forever. The
@@ -775,9 +775,12 @@ html.lenis body {
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
 }
-/* sliding indicator — a translucent red "droplet": a specular highlight up top,
-   a deeper red at the base, so whatever passes behind it reads through the
-   pill like water instead of sitting flat against it. */
+/* Sliding indicator — one clean pill, not a stack of effects. The old version
+   layered a white specular blob, a red gradient and its own backdrop blur on
+   top of the already-blurred navbar; the blur sampled a rectangle, so its edges
+   showed as a boxy smudge inside the rounded pill. Now it is a flat tint with a
+   single hairline highlight: reads as a solid selection at a glance, in both
+   themes. */
 .nav-pill::before {
   content: "";
   position: absolute;
@@ -787,25 +790,19 @@ html.lenis body {
   left: 0.28em;
   width: calc((100% - 0.56em) / var(--count));
   border-radius: 2em;
-  /* water, not paint: a barely-there accent tint, a bright meniscus along the
-     top and a faint reflection at the base, all blurred through */
-  background:
-    radial-gradient(125% 165% at 30% 6%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 58%),
-    linear-gradient(
-      168deg,
-      color-mix(in srgb, var(--c) 26%, transparent) 0%,
-      color-mix(in srgb, var(--c) 11%, transparent) 48%,
-      rgba(255, 255, 255, 0.06) 100%
-    );
-  border: 1px solid color-mix(in srgb, #ffffff 26%, transparent);
+  /* dark theme: a red glass accent, deep enough to hold white type */
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 62%, transparent) 0%,
+    color-mix(in srgb, var(--c) 40%, transparent) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--c) 55%, rgba(255, 255, 255, 0.22));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -0.3em 0.7em -0.35em rgba(0, 0, 0, 0.35),
-    0 0.3em 1em -0.45em rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: blur(14px) saturate(175%) brightness(1.08);
-  backdrop-filter: blur(14px) saturate(175%) brightness(1.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0.35em 1em -0.5em color-mix(in srgb, var(--c) 85%, transparent);
   transform: translateX(calc(var(--pos) * 100%));
-  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+  /* no overshoot: the pill used to spring past its column on the way in */
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* light mode: dim text on dark-ish pill bg */
 .nav-pill a {
@@ -834,13 +831,12 @@ html.lenis body {
   box-shadow: 0 2px 16px -4px rgba(0,0,0,0.08);
 }
 :root:not(.dark) .nav-pill::before {
-  background:
-    radial-gradient(125% 165% at 30% 6%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(168deg, color-mix(in srgb, var(--c) 12%, transparent) 0%, rgba(255, 255, 255, 0.5) 100%);
-  border-color: color-mix(in srgb, var(--c) 20%, rgba(255, 255, 255, 0.75));
+  /* light theme: same red selection, so it never disappears into the white bar */
+  background: linear-gradient(180deg, #d40b0b 0%, var(--c) 100%);
+  border-color: color-mix(in srgb, var(--c) 60%, #ffffff);
   box-shadow:
-    0 0.25em 0.8em -0.25em rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 0.3em 0.8em -0.35em rgba(201, 0, 0, 0.55);
 }
 :root:not(.dark) .nav-pill a {
   color: rgba(0, 0, 0, 0.6);
@@ -848,11 +844,11 @@ html.lenis body {
 }
 :root:not(.dark) .nav-pill a[aria-current="page"],
 :root:not(.dark) .nav-pill a:is(:hover, :focus-visible) {
-  color: var(--color-accent);
+  color: #ffffff;
   opacity: 1;
 }
 :root:not(.dark) .nav-pill:has(a:is(:hover, :focus-visible)) a[aria-current="page"]:not(:hover, :focus-visible) {
-  color: color-mix(in srgb, var(--color-ink-dim) 60%, transparent);
+  color: rgba(0, 0, 0, 0.6);
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -985,10 +981,10 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
 }
 
 /* ---------- contact form ----------
-   Hairline fields on clear glass: no boxes, just a rule under each answer that
-   lights up in the accent while you type. The label above it is a mono
-   micro-caption, so the form reads like a form on a printed page rather than a
-   stack of inputs. */
+   Centred pane of clear glass holding filled fields: each answer sits in a soft
+   block with a hairline edge that turns accent and grows a ring on focus, with
+   a mono micro-caption above it. One wide accent button submits, so the eye
+   runs straight down the middle of the section. */
 /* a form should not move under the pointer: out-specifies the panel's hover
    lift (which is .glass-panel:not(form):hover) */
 .glass-panel.contact-card:hover {
@@ -998,15 +994,16 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
 .contact-field {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.5rem;
 }
 .contact-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-ink-dim);
   opacity: 0.5;
+  padding-left: 0.15rem;
   transition: opacity 0.3s ease, color 0.3s ease;
 }
 .contact-field:focus-within .contact-label {
@@ -1015,40 +1012,42 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
 }
 .contact-input {
   width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
-  border-radius: 0;
-  padding: 0.75rem 0 0.65rem;
+  background: color-mix(in srgb, var(--color-bg-raised) 55%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  padding: 0.85rem 1.05rem;
   color: var(--color-ink-dim);
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.5;
   caret-color: var(--color-accent);
-  transition: border-color 0.35s ease, background-color 0.35s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 .contact-input::placeholder {
-  color: color-mix(in srgb, var(--color-ink-dim) 32%, transparent);
+  color: color-mix(in srgb, var(--color-ink-dim) 34%, transparent);
 }
 .contact-input:hover {
-  border-bottom-color: color-mix(in srgb, var(--color-ink-dim) 30%, transparent);
+  border-color: color-mix(in srgb, var(--color-ink-dim) 26%, transparent);
 }
 .contact-input:focus {
   outline: none;
-  border-bottom-color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-bg-raised) 26%, transparent);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-bg-raised) 78%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 .contact-textarea {
   resize: none;
-  min-height: 5.5rem;
+  min-height: 8.5rem;
   line-height: 1.65;
 }
 
 .contact-send {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-  padding: 0.85rem 1.6rem;
+  width: 100%;
+  padding: 0.95rem 1.6rem;
   border: 1px solid color-mix(in srgb, #ffffff 16%, transparent);
   border-radius: 999px;
   background: var(--color-accent);
@@ -1084,12 +1083,10 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
 
 .contact-note {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   line-height: 1.6;
-  color: color-mix(in srgb, var(--color-ink-dim) 58%, transparent);
-  flex: 1 1 12rem;
-  min-width: 0;
-  max-width: 24rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--color-ink-dim) 55%, transparent);
 }
 
 .contact-sent-mark {

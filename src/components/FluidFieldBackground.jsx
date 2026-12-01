@@ -75,7 +75,7 @@ void main() {
   float beam = smoothstep(0.24, 0.82, n);
   // a narrower ramp for the white theme: on paper a soft gradient washes out
   // into "blur", so the bands keep a defined edge there
-  float crisp = smoothstep(0.42, 0.70, n);
+  float crisp = smoothstep(0.47, 0.68, n);
 
   // which end of the gradient a pixel sits on
   float mixv = snoise(p * 1.6 + t * 0.1) * 0.5 + 0.5;
@@ -95,8 +95,8 @@ void main() {
   vec3 lightBase = vec3(0.984, 0.976, 0.971);
   // subtracting more green/blue than red is what leaves a rose tint on white;
   // removing red preferentially would turn the page mint
-  vec3 lightShade = mix(vec3(0.055, 0.175, 0.160), vec3(0.070, 0.315, 0.290), mixv);
-  float lightAmp = mix(0.75, 1.25, u_energy);
+  vec3 lightShade = mix(vec3(0.070, 0.215, 0.195), vec3(0.090, 0.360, 0.330), mixv);
+  float lightAmp = mix(0.85, 1.35, u_energy);
   // crisp rather than beam: a defined edge and real colour, so the bands read
   // as painted on the page instead of as a blurred wash
   vec3 lightColor = lightBase - lightShade * crisp * lightAmp;
