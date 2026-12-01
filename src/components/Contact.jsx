@@ -73,7 +73,7 @@ export default function Contact() {
       title="Contact"
       subtitle="Drop me a line below — it'll land straight in my inbox, and every message gets its own unique subject line so nothing gets lost in the shuffle."
     >
-      <form onSubmit={handleSubmit} className="glass-panel rounded-[14px] p-6 sm:p-8 max-w-140 flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="glass-panel rounded-[32px] p-6 sm:p-8 max-w-140 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="name" className="font-mono text-sm text-ink-dim">
             NAME

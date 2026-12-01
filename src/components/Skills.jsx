@@ -6,7 +6,7 @@ export default function Skills() {
     <Section id="skills" num="03" title="Skills">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {skills.map((s) => (
-          <div key={s.title} className="glass-panel rounded-[14px] p-6 roam-border transition-transform h-full">
+          <div key={s.title} className="glass-panel rounded-[32px] p-6 roam-border transition-transform h-full">
             <h3
               className="text-lg text-accent mb-3.5 tracking-wide"
               style={{ fontFamily: "var(--font-heading)" }}

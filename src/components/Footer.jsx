@@ -1,37 +1,110 @@
 import { contact } from "../data";
 import ReactOrb from "./ReactOrb";
 import BrandOrb from "./BrandOrb";
+import tkLogo from "../assets/tk-logo.png";
+
+const sections = [
+  "about",
+  "experience",
+  "skills",
+  "projects",
+  "certifications",
+  "education",
+  "contact",
+];
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="pt-16 pb-10 text-center">
-      <div className="max-w-295 mx-auto px-6 sm:px-8">
-        <div className="flex justify-center items-center gap-6 mb-5">
-          <a
-            href={contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-panel rounded-full pl-2.5 pr-4 py-1.5 text-accent hover:underline inline-flex items-center gap-2"
-          >
-            <BrandOrb mode="linkedin" size={28} />
-            LinkedIn
-          </a>
-          <a
-            href={contact.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-panel rounded-full pl-2.5 pr-4 py-1.5 text-accent hover:underline inline-flex items-center gap-2"
-          >
-            <BrandOrb mode="instagram" size={28} />
-            Instagram
-          </a>
+    <footer className="relative z-1 glass-footer">
+      <div className="w-full px-6 sm:px-10 lg:px-16 pt-14 pb-8 sm:pt-16">
+        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1.1fr]">
+          {/* Brand + intro */}
+          <div>
+            <a href="#top" className="inline-flex items-center gap-3" aria-label="Back to top">
+              <img src={tkLogo} alt="" className="h-9 w-auto" />
+              <span
+                className="text-accent text-xl sm:text-2xl font-bold leading-none"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                Tanish Khemchandani
+              </span>
+            </a>
+            <p className="mt-5 text-ink-dim text-base leading-[1.75] max-w-100">
+              Software developer in Vadodara, building with the MERN stack. Open to
+              full-time opportunities and always up for something worth building.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel rounded-full pl-2.5 pr-4 py-1.5 text-accent hover:underline inline-flex items-center gap-2"
+              >
+                <BrandOrb mode="linkedin" size={26} />
+                LinkedIn
+              </a>
+              <a
+                href={contact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel rounded-full pl-2.5 pr-4 py-1.5 text-accent hover:underline inline-flex items-center gap-2"
+              >
+                <BrandOrb mode="instagram" size={26} />
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          {/* Section links */}
+          <nav aria-label="Footer">
+            <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent mb-5">EXPLORE</h2>
+            <ul className="flex flex-col gap-2.5">
+              {sections.map((s) => (
+                <li key={s}>
+                  <a
+                    href={`#${s}`}
+                    className="font-mono text-sm text-ink-dim capitalize transition-colors hover:text-accent"
+                  >
+                    {s}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Contact */}
+          <div className="md:justify-self-start">
+            <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent mb-5">GET IN TOUCH</h2>
+            <a
+              href={`mailto:${contact.email}`}
+              className="block font-mono text-sm text-ink-dim break-all transition-colors hover:text-accent"
+            >
+              {contact.email}
+            </a>
+            <p className="mt-2.5 font-mono text-sm text-ink-dim">Vadodara, India</p>
+            <a
+              href="#top"
+              className="mt-6 inline-flex items-center gap-2 font-mono text-sm text-accent transition-transform hover:-translate-y-0.5"
+            >
+              Back to top <span aria-hidden="true">↑</span>
+            </a>
+          </div>
         </div>
-        <div className="font-mono text-[15px] text-ink-dim flex items-center justify-center gap-2 flex-wrap">
-          <span>Built with</span>
-          <ReactOrb size={40} />
-          <span>and</span>
-          <BrandOrb mode="tailwind" size={40} />
-          <span>© 2026 Tanish Khemchandani.</span>
+
+        <div className="mt-14 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="font-mono text-[13px] text-ink-dim text-center sm:text-left">
+            © {year} Tanish Khemchandani. All rights reserved.
+          </p>
+          <p className="font-mono text-[13px] text-ink-dim inline-flex items-center gap-2 flex-wrap justify-center">
+            <span>Built with</span>
+            <ReactOrb size={22} />
+            <span>React</span>
+            <span>and</span>
+            <BrandOrb mode="tailwind" size={22} />
+            <span>Tailwind CSS</span>
+          </p>
         </div>
       </div>
     </footer>

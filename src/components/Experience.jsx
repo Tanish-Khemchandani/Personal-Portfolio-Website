@@ -8,7 +8,7 @@ export default function Experience() {
         {experience.map((e, i) => (
           <div
             key={i}
-            className={`glass-panel rounded-[14px] p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-[170px_1fr] ${
+            className={`glass-panel rounded-[32px] p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-[170px_1fr] ${
               e.certificate ? "lg:grid-cols-[170px_1fr_200px]" : ""
             } gap-2 sm:gap-6 items-start`}
           >

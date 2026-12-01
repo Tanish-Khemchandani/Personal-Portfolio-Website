@@ -13,17 +13,15 @@ export default function Navbar() {
   const active = useActiveSection(["top", ...links]);
 
   return (
-    <nav className="sticky top-4 z-20 mx-4 sm:mx-6 lg:mx-8">
-      <div className="rounded-full border border-line bg-bg/80 backdrop-blur-md shadow-lg">
+    <nav className="sticky top-4 z-20 mx-3 sm:mx-4 lg:mx-6">
+      <div className="glass-nav rounded-full">
         <div className="mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-6">
-          <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0" aria-label="Go to top">
-            <img src={tkLogo} alt="TK logo" className="h-7 sm:h-9 lg:h-10 w-auto shrink-0" />
-            <span
-              className="hidden sm:inline text-accent whitespace-nowrap leading-none font-bold truncate text-base sm:text-xl lg:text-[30px]"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Tanish Khemchandani
-            </span>
+          <a
+            href="#top"
+            className="flex items-center shrink-0 min-w-0"
+            aria-label="Tanish Khemchandani — back to top"
+          >
+            <img src={tkLogo} alt="" className="h-9 sm:h-11 lg:h-12 w-auto shrink-0" />
           </a>
 
           <div

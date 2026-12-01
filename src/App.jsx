@@ -12,11 +12,15 @@ import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BlackHoleBackground from "./components/BlackHoleBackground";
+import useSmoothScroll from "./useSmoothScroll";
 
 function App() {
   const [entered, setEntered] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
+
+  // Smooth scrolling starts with the site itself, i.e. once the splash is gone.
+  useSmoothScroll(heroReady);
 
   useEffect(() => {
     if (!entered) return;

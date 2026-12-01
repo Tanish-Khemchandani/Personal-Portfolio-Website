@@ -2,8 +2,11 @@ import Reveal from "./Reveal";
 
 export default function Section({ id, num, title, subtitle, children }) {
   return (
-    <section id={id} className="min-h-screen flex items-start border-t border-line relative py-16 sm:py-20">
-      <div className="max-w-295 mx-auto px-6 sm:px-8 relative z-1 w-full">
+    <section
+      id={id}
+      className="min-h-[100svh] flex items-center border-t border-line relative py-16 sm:py-20"
+    >
+      <div className="w-full px-6 sm:px-10 lg:px-16 relative z-1">
         <Reveal>
           <div className="flex items-baseline gap-3 sm:gap-3.5 mb-8 sm:mb-10">
             <span className="font-mono text-accent text-base sm:text-lg">{num}</span>

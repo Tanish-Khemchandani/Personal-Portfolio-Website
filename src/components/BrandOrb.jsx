@@ -51,7 +51,7 @@ export default function BrandOrb({ mode, size = 40, className = "" }) {
       style={{ width: size, height: size }}
       className={`inline-block align-middle ${className}`}
       role="img"
-      aria-label={mode === "instagram" ? "Instagram" : "LinkedIn"}
+      aria-label={mode === "instagram" ? "Instagram" : mode === "tailwind" ? "Tailwind CSS" : "LinkedIn"}
     />
   );
 }

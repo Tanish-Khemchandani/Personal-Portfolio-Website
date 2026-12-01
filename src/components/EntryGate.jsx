@@ -94,7 +94,7 @@ export default function EntryGate({ onEnter }) {
             <div className="absolute inset-0 [background:conic-gradient(from_calc(270deg-(var(--spread)*0.5)),transparent_0,var(--shimmer-color)_var(--spread),transparent_var(--spread))]" />
           </div>
         </div>
-        <div className="absolute rounded-full [background:var(--bg)] [inset:var(--cut)] backdrop-blur" />
+        <div className="absolute rounded-full [background:var(--bg)] [inset:var(--cut)]" />
         <div className="z-10 flex gap-3 text-base font-medium text-white pt-4 pr-6 pb-4 pl-5 relative items-center rounded-full">
           <div
             className="absolute [animation:gate-border-beam_var(--speed)_infinite_linear]"
@@ -110,7 +110,7 @@ export default function EntryGate({ onEnter }) {
             }}
           />
           <div
-            className="absolute rounded-full backdrop-blur-[8px]"
+            className="absolute rounded-full"
             style={{ inset: "1px", background: "rgba(10,4,4,0.85)" }}
           />
           <img
