@@ -42,7 +42,7 @@ export default function Hero({ ready }) {
         ".hero-mask",
         {
           y: () => window.innerHeight * 0.55,
-          scale: 1.22,
+          scale: 1.1,
           opacity: 0,
           duration: 1.9,
           ease: "expo.out",
@@ -63,15 +63,11 @@ export default function Hero({ ready }) {
           },
           0,
         )
-        // a red bloom that burns off as the type lands
+        // a red bloom that burns off as the type lands — a blurred layer fading
+        // out, not a text-shadow, which would repaint the glyphs every frame
         .from(
-          '[data-hero="name"]',
-          {
-            textShadow: "0 0 70px rgba(201,0,0,0.8), 0 0 24px rgba(201,0,0,0.45)",
-            duration: 2.2,
-            ease: "power2.out",
-            clearProps: "textShadow",
-          },
+          '[data-hero="bloom"]',
+          { opacity: 1, duration: 2.2, ease: "power2.out" },
           0,
         )
         .from(".hero-kicker-mask > *", { yPercent: 112, duration: 1.55, ease: "expo.out" }, 0.65)
@@ -104,6 +100,8 @@ export default function Hero({ ready }) {
       ref={rootRef}
       className="hero-block flex items-center relative overflow-hidden py-20 sm:py-24 lg:py-28 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)]"
     >
+      <div className="hero-bloom" data-hero="bloom" aria-hidden="true" />
+
       <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24 relative z-1 text-center">
 
         {/* Name */}

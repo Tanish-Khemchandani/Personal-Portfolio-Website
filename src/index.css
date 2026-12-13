@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400..900&display=swap');
 @import "tailwindcss";
 
 @font-face {
@@ -403,8 +402,8 @@ html.lenis body {
 }
 .splash-logo {
   opacity: 0;
-  animation: splash-logo-in 0.7s cubic-bezier(.22,1,.36,1) forwards,
-             splash-logo-out 0.45s ease 1.05s forwards;
+  animation: splash-logo-in 0.6s cubic-bezier(.22,1,.36,1) forwards,
+             splash-logo-out 0.4s ease 0.75s forwards;
 }
 
 @keyframes splash-name-in {
@@ -424,7 +423,7 @@ html.lenis body {
   color: #c90000;
   text-shadow: 0 4px 24px rgba(201,0,0,0.4);
   opacity: 0;
-  animation: splash-name-in 0.9s cubic-bezier(.22,1,.36,1) 1.15s forwards;
+  animation: splash-name-in 0.8s cubic-bezier(.22,1,.36,1) 0.6s forwards;
   will-change: transform, opacity;
   white-space: nowrap;
   letter-spacing: 0.06em;
@@ -441,7 +440,7 @@ html.lenis body {
   color: transparent;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  animation: splash-shine 1s ease-in-out 2.05s forwards;
+  animation: splash-shine 0.9s ease-in-out 1.25s forwards;
   pointer-events: none;
 }
 @keyframes splash-shine {
@@ -454,8 +453,10 @@ html.lenis body {
   92%  { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
+/* the splash is a doorway, not a wait: it used to hold the screen for three
+   seconds before the page could appear */
 .animate-splash-out {
-  animation: splash-out 3s ease-in-out forwards;
+  animation: splash-out 2s ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -541,9 +542,29 @@ html.lenis body {
    sides are allowed to bleed, so the didone's ascenders are never shaved — only
    everything below the baseline box is hidden, which is exactly where the words
    start from. No padding, so the line height does not change. */
+/* the name rides up as a whole block now, so it needs no clip of its own — the
+   header clips it. will-change keeps it on its own compositor layer while it
+   moves instead of repainting the hero each frame. */
 .hero-mask {
   display: block;
-  clip-path: inset(-0.6em -0.3em 0 -0.3em);
+  will-change: transform, opacity;
+}
+
+/* The red bloom that burns off as the name lands. It is a blurred gradient
+   whose opacity animates, which the compositor handles; animating text-shadow
+   on a 96px Didone repaints the glyphs every frame. */
+.hero-bloom {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(1200px, 120vw);
+  height: min(460px, 55vh);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(201, 0, 0, 0.5), rgba(201, 0, 0, 0.16) 55%, transparent 78%);
+  filter: blur(36px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 .hero-word {
   display: inline-block;

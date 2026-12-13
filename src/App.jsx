@@ -31,35 +31,41 @@ function App() {
       document.body.classList.remove("no-scroll");
       setShowSplash(false);
       setHeroReady(true);
-    }, 3050);
+    }, 2050);
     return () => clearTimeout(splashTimer);
   }, [entered]);
 
-  if (!entered) {
-    return (
-      <EntryGate
-        onEnter={() => {
-          setShowSplash(true);
-          setEntered(true);
-        }}
-      />
-    );
-  }
-
   return (
     <>
-      {showSplash && <Splash />}
+      {/* One field instance for both states. It used to mount with the site, so
+          its shader compile and first draw landed on the same frame as the whole
+          page mounting — a visible hitch the moment the page appeared. Mounted
+          here it is behind the gate, out of sight, and warm before the visitor
+          clicks. */}
       <FluidFieldBackground />
-      <Navbar />
-      <Hero ready={heroReady} />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Certifications />
-      <Education />
-      <Contact />
-      <Footer />
+
+      {!entered ? (
+        <EntryGate
+          onEnter={() => {
+            setShowSplash(true);
+            setEntered(true);
+          }}
+        />
+      ) : (
+        <>
+          {showSplash && <Splash />}
+          <Navbar />
+          <Hero ready={heroReady} />
+          <About />
+          <Experience />
+          <Skills />
+          <Projects />
+          <Certifications />
+          <Education />
+          <Contact />
+          <Footer />
+        </>
+      )}
     </>
   );
 }
