@@ -812,9 +812,18 @@ html.lenis body {
   margin: 0;
   padding: 0.5em;
   list-style: none;
-  border: 1px solid var(--color-line);
-  border-radius: 1em;
-  background: var(--color-bg-raised);
+  /* the menu is a pane of the same glass as the cards: a translucent tint, a
+     real frosted blur and the red shadow, so it reads as part of the page
+     rather than a solid panel laid on top of it */
+  border: 1px solid var(--glass-edge);
+  border-radius: 1.1em;
+  background: linear-gradient(
+    152deg,
+    color-mix(in srgb, var(--color-bg-raised) 97%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-raised) 93%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
   box-shadow: 0 0.9em 1.8em -0.6em rgba(150, 0, 0, 0.45);
   color: var(--color-ink-dim);
   opacity: 0;

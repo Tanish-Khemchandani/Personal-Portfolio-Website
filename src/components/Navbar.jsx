@@ -84,22 +84,27 @@ export default function Navbar() {
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
 
-            <ul className={`nav-stagger-panel lg:hidden ${open ? "is-open" : ""}`}>
-              {links.map((l) => (
-                <li key={l}>
-                  <a
-                    href={`#${l}`}
-                    onClick={() => setOpen(false)}
-                    className={active === l ? "is-active" : ""}
-                  >
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
+
+      {/* The menu sits outside .glass-nav on purpose. A backdrop-filter makes its
+          element a backdrop root, so a frosted panel inside the frosted bar had
+          nothing to sample and showed the page through sharp. Here the panel's
+          blur samples the page itself. */}
+      <ul className={`nav-stagger-panel lg:hidden ${open ? "is-open" : ""}`}>
+        {links.map((l) => (
+          <li key={l}>
+            <a
+              href={`#${l}`}
+              onClick={() => setOpen(false)}
+              className={active === l ? "is-active" : ""}
+            >
+              {l}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
