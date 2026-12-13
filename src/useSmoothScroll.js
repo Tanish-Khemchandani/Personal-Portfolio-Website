@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
 
 /**
  * Inertia scrolling for the whole page.
@@ -12,9 +11,10 @@ import gsap from "gsap";
  * drives the real window scroll instead, so sticky/fixed, scrollspy and anchors
  * keep working.
  *
- * Frames come from GSAP's ticker so the page runs one rAF loop, shared with the
- * hero timeline. Lenis honours `prefers-reduced-motion` on its own, falling back
- * to 1:1 scrolling.
+ * Lenis runs its own requestAnimationFrame loop (`autoRaf`). It used to be
+ * driven from GSAP's ticker, but section jumps then started and never advanced:
+ * `scrollTo` set `isScrolling` and stopped. Letting Lenis own its loop fixes the
+ * jumps and costs less than driving it from outside.
  *
  * In-page anchors are intercepted here rather than with Lenis' `anchors` option:
  * that handler animates the scroll but doesn't prevent the browser's native hash
@@ -34,11 +34,8 @@ export default function useSmoothScroll(enabled) {
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.5,
+      autoRaf: true,
     });
-
-    const tick = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
 
     const onClick = (event) => {
       if (
@@ -63,13 +60,22 @@ export default function useSmoothScroll(enabled) {
 
       event.preventDefault();
 
-      // No custom offset: Lenis already subtracts the page's scroll-padding-top
-      // (the navbar gap) from the target. Landing exactly there puts the section
-      // top just inside the scrollspy's own offset, so the nav highlights the
-      // section you jumped to instead of the one before it.
+      // Land on the section's middle, not its top. A desktop section is taller
+      // than the screen, so aligning its top with the viewport edge left the
+      // centred content sitting below the fold — About, Skills, Certifications
+      // and Education looked half-empty after a nav click. The offset below is
+      // half the section minus half the screen; a section that fills the screen
+      // gets an offset of zero and lands exactly as before.
+      const rect = target.getBoundingClientRect();
+      // Lenis subtracts the page's scroll-padding-top (the navbar gap) from every
+      // element target, so it has to be added back or the landing sits low by
+      // exactly that much.
+      const scrollPad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const offset = Math.round(rect.height / 2 - window.innerHeight / 2 + scrollPad);
+
       // a longer hop for section jumps: the same easing, just more distance to
       // cover, so it reads as one sweep instead of a jump cut
-      lenis.scrollTo(target, { duration: 1.5 });
+      lenis.scrollTo(target, { duration: 1.5, offset });
       window.history.pushState(null, "", hash);
     };
 
@@ -77,8 +83,6 @@ export default function useSmoothScroll(enabled) {
 
     return () => {
       document.removeEventListener("click", onClick);
-      gsap.ticker.remove(tick);
-      gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
     };
   }, [enabled]);
