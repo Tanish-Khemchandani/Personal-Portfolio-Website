@@ -485,6 +485,8 @@ html.lenis body {
   --glass-tint-b: 4%;
   --glass-tint-c: 6%;
   --glass-liquid: color-mix(in srgb, var(--color-accent) 5%, transparent);
+  /* the light pooling at the top of a bead of water — red on white, white on black */
+  --glass-sheen: color-mix(in srgb, var(--color-accent) 6%, transparent);
 }
 .dark {
   --glass-edge: color-mix(in srgb, #ffffff 20%, transparent);
@@ -497,12 +499,16 @@ html.lenis body {
   --glass-tint-b: 2%;
   --glass-tint-c: 3.5%;
   --glass-liquid: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --glass-sheen: rgba(255, 255, 255, 0.09);
 }
 
 .glass-panel {
   position: relative;
   isolation: isolate;
   background:
+    /* the highlight a water bead catches at its top, off the centre so the
+       pane reads as a curved surface rather than a flat rectangle */
+    radial-gradient(72% 58% at 28% 0%, var(--glass-sheen), transparent 64%),
     /* warm light pooling where the liquid settles, at the bottom of the pane */
     radial-gradient(120% 80% at 50% 118%, var(--glass-liquid), transparent 62%),
     linear-gradient(
@@ -518,11 +524,15 @@ html.lenis body {
      card legible over the background without drawing that seam. */
   box-shadow:
     0 22px 55px -30px rgba(150, 0, 0, 0.55),
-    inset 0 1px 0 var(--glass-rim);
-  /* No backdrop blur on the panes. Every blurred card forces the compositor to
-     re-filter its own rectangle on every frame the background moves, and with
-     twenty-one of them over an animated canvas that was the bulk of the scroll
-     cost. The pane is nearly clear anyway, so the frost was barely visible. */
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-dim);
+  /* Water-drop frosting: a small blur so the fluid reads as if seen through a
+     bead, not a grey sheet. It is deliberately weak (3px): the cost of a
+     backdrop filter climbs with the radius, and a heavy blur over the moving
+     field is what made the page stutter before. Phones drop it entirely — see
+     the max-width 767px block. */
+  -webkit-backdrop-filter: blur(3px) saturate(112%);
+  backdrop-filter: blur(3px) saturate(112%);
   /* hover zoom: a long expo-out glide so the pane grows into place instead of
      snapping — the slow tail is what makes it feel liquid rather than clicky */
   transition:
@@ -534,7 +544,8 @@ html.lenis body {
 .dark .glass-panel {
   box-shadow:
     0 26px 62px -30px rgba(201, 0, 0, 0.42),
-    inset 0 1px 0 var(--glass-rim);
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-dim);
 }
 /* ---------- hero name: masked word entrance ----------
    Each word is its own inline-block inside a clip, so GSAP can pull it up from
@@ -566,12 +577,14 @@ html.lenis body {
   border-color: var(--glass-edge-bright);
   box-shadow:
     0 28px 66px -30px rgba(175, 0, 0, 0.62),
-    inset 0 1px 0 var(--glass-rim);
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-dim);
 }
 .dark .glass-panel:not(form):hover {
   box-shadow:
     0 32px 74px -30px rgba(201, 0, 0, 0.55),
-    inset 0 1px 0 var(--glass-rim);
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-dim);
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-panel:not(form):hover {
@@ -898,6 +911,12 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
   .glass-nav {
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     backdrop-filter: blur(16px) saturate(170%);
+  }
+  /* the cards are nearly full-bleed at this width, so the blur samples almost
+     nothing and costs a re-filter per frame — the pane keeps its tint and rim */
+  .glass-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
