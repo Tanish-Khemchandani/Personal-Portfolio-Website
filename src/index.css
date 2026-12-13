@@ -928,6 +928,13 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
     radial-gradient(140% 72% at 50% 112%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 68%),
     var(--color-bg);
 }
+/* the still field carries more red on paper: a pale wash disappears on white */
+:root:not(.dark) .mobile-field {
+  background:
+    radial-gradient(120% 62% at 50% -12%, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent 64%),
+    radial-gradient(140% 72% at 50% 112%, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 68%),
+    var(--color-bg);
+}
 
 /* ---------- desktop: a longer page ----------
    Each section held exactly one screen, which made the page feel like seven

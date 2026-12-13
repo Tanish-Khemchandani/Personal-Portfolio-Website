@@ -93,10 +93,11 @@ void main() {
   // warm rose-grey instead: the bands read as soft stained shadows drifting
   // across the page rather than a glow, which is what a white glass theme needs.
   vec3 lightBase = vec3(0.984, 0.976, 0.971);
-  // subtracting more green/blue than red is what leaves a rose tint on white;
-  // removing red preferentially would turn the page mint
-  vec3 lightShade = mix(vec3(0.070, 0.215, 0.195), vec3(0.090, 0.360, 0.330), mixv);
-  float lightAmp = mix(0.85, 1.35, u_energy);
+  // subtracting far more green and blue than red is what makes the bands read
+  // as red on paper rather than as a grey shadow; the red channel is barely
+  // touched, so the deepest band still holds its hue instead of going brown
+  vec3 lightShade = mix(vec3(0.060, 0.420, 0.395), vec3(0.075, 0.620, 0.560), mixv);
+  float lightAmp = mix(0.95, 1.50, u_energy);
   // crisp rather than beam: a defined edge and real colour, so the bands read
   // as painted on the page instead of as a blurred wash
   vec3 lightColor = lightBase - lightShade * crisp * lightAmp;
