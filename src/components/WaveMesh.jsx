@@ -48,7 +48,9 @@ export default function WaveMesh({
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = !matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const dpr = Math.min(devicePixelRatio, 2);
+    // phones get a lighter buffer: the sea is all soft dots, so the difference
+    // does not show, but the paint cost does
+    const dpr = Math.min(devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2);
     const hex = (h) => {
       const n = parseInt(h.slice(1), 16);
       return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;

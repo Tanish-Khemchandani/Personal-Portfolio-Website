@@ -110,9 +110,7 @@ export default function ReactOrb({ size = 40, className = "" }) {
       drawReact(ctx, size, tSec, mini);
     };
 
-    // a phone gets one still frame: the loop is cheap, but it is still a rAF
-    // slot and a repaint for a 26px icon, and there are several on the page
-    if (reduced || window.innerWidth < 1024) {
+    if (reduced) {
       frame(1.2);
       return;
     }
