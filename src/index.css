@@ -517,13 +517,12 @@ html.lenis body {
      in a darker frame. A single outer shadow and one lit top hairline keep the
      card legible over the background without drawing that seam. */
   box-shadow: 0 22px 55px -30px rgba(150, 0, 0, 0.55);
-  /* Water-drop frosting: a small blur so the fluid reads as if seen through a
-     bead, not a grey sheet. It is deliberately weak (3px): the cost of a
-     backdrop filter climbs with the radius, and a heavy blur over the moving
-     field is what made the page stutter before. Phones drop it entirely — see
-     the max-width 767px block. */
-  -webkit-backdrop-filter: blur(3px) saturate(112%);
-  backdrop-filter: blur(3px) saturate(112%);
+  /* Frosted glass: a 14px blur plus a saturation lift, so whatever sits behind
+     the pane melts into a soft colour wash and the card reads as a sheet of
+     glass rather than a clear window. Phones drop the filter — see the
+     max-width 767px block. */
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   /* hover zoom: a long expo-out glide so the pane grows into place instead of
      snapping — the slow tail is what makes it feel liquid rather than clicky */
   transition:
