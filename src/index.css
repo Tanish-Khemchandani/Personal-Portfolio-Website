@@ -938,10 +938,29 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
     padding-top: 7rem;
     padding-bottom: 7rem;
   }
+}
+
+/* ---------- hero: the block sits on the middle of the first screen ----------
+   The sticky navbar sits above the hero in the flow, so a hero that simply fills
+   the rest of the screen puts its content half a navbar below the middle. The
+   extra bottom padding below is exactly one navbar height more than the top, so
+   the flex centring lands on the true middle of the viewport. */
+.hero-block {
+  min-height: calc(100svh - 3.5rem);
+  padding-top: 4rem;
+  padding-bottom: 7.5rem;
+}
+@media (min-width: 640px) {
   .hero-block {
-    min-height: calc(118svh - 4rem);
-    padding-top: 8rem;
-    padding-bottom: 8rem;
+    min-height: calc(100svh - 4rem);
+    padding-top: 5rem;
+    padding-bottom: 9rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-block {
+    padding-top: 6rem;
+    padding-bottom: 10rem;
   }
 }
 

@@ -142,9 +142,8 @@ export default function Hero({ ready }) {
 
         {/* Bio paragraph */}
         <p data-hero="bio" className="text-ink-dim max-w-135 mx-auto text-lg">
-          Full-stack developer in Vadodara. I build products end to end — React interfaces, Node and
-          Express APIs, MongoDB data — and I care a little too much about the details. If something
-          worth building is on your mind, do tell.
+          Full-stack developer in Vadodara. I build products end to end with React, Node, Express
+          and MongoDB — and I sweat the details.
         </p>
 
         {/* CTA */}
