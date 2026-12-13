@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import BlurCycle from "./BlurCycle";
 
-const phrases = ["React.", "Node.js.", "MongoDB."];
+const phrases = ["MERN Stack.", "Perfection.", "Creativity."];
 const NAME = "Tanish Khemchandani";
 
 /**
