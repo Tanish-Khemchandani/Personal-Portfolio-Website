@@ -44,7 +44,7 @@ function getThemeTransitionClipPaths(variant, cx0, cy0, maxRadius, vw, vh) {
 
 export default function AnimatedThemeToggler({
   className,
-  duration = 400,
+  duration = 900,
   variant = "circle",
   fromCenter = false,
   theme,

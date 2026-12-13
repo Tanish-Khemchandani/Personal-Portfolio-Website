@@ -34,7 +34,7 @@ export default function EntryGate({ onEnter }) {
       <button
         type="button"
         onClick={onEnter}
-        className="group isolate inline-flex cursor-pointer overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_48px_10px_rgba(201,0,0,0.45)] rounded-full relative shadow-[0_8px_40px_rgba(201,0,0,0.3)]"
+        className="group isolate inline-flex cursor-pointer overflow-hidden transition-all duration-700 hover:scale-[1.03] hover:shadow-[0_0_64px_14px_rgba(201,0,0,0.5)] rounded-full relative shadow-[0_8px_40px_rgba(201,0,0,0.3)]"
         style={{
           "--spread": "90deg",
           "--shimmer-color": "rgba(201,0,0,0.85)",

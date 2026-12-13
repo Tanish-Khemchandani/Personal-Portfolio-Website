@@ -39,8 +39,10 @@ export default function Reveal({ children, delay = 0, className = "" }) {
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0) scale(1)" : "translateY(34px) scale(0.98)",
-        transition: `opacity 0.8s cubic-bezier(.22,1,.36,1) ${delay}ms, transform 0.8s cubic-bezier(.22,1,.36,1) ${delay}ms`,
+        transform: visible ? "translateY(0) scale(1)" : "translateY(38px) scale(0.985)",
+        // a long, soft arrival: the section drifts up over nearly a second and a
+        // half instead of popping in
+        transition: `opacity 1.4s cubic-bezier(.22,1,.36,1) ${delay}ms, transform 1.4s cubic-bezier(.22,1,.36,1) ${delay}ms`,
       }}
     >
       {children}

@@ -38,7 +38,7 @@ export default function Hero({ ready }) {
       // words are pulled up from behind their mask
       tl.from(
         ".hero-word",
-        { yPercent: 118, duration: 1.15, stagger: 0.09 },
+        { yPercent: 118, duration: 1.7, stagger: 0.12 },
         0,
       )
         // the setting itself: wide tracking squeezing back to the resting fit
@@ -46,7 +46,7 @@ export default function Hero({ ready }) {
           '[data-hero="name"]',
           {
             letterSpacing: "0.055em",
-            duration: 1.5,
+            duration: 2.1,
             ease: "power3.out",
             // hand tracking back to the stylesheet: GSAP resolves em to px, and
             // an inline px value would stop the name tracking with the fluid
@@ -60,22 +60,22 @@ export default function Hero({ ready }) {
           '[data-hero="name"]',
           {
             textShadow: "0 0 70px rgba(201,0,0,0.8), 0 0 24px rgba(201,0,0,0.45)",
-            duration: 1.6,
+            duration: 2.2,
             ease: "power2.out",
             clearProps: "textShadow",
           },
           0,
         )
-        .from(".hero-kicker-mask > *", { yPercent: 112, duration: 1.05, ease: "expo.out" }, 0.5)
+        .from(".hero-kicker-mask > *", { yPercent: 112, duration: 1.55, ease: "expo.out" }, 0.65)
         .from(
           '[data-hero="bio"]',
-          { opacity: 0, y: 18, filter: "blur(8px)", duration: 0.9, ease: "power2.out", clearProps: "filter" },
-          0.75,
+          { opacity: 0, y: 18, filter: "blur(8px)", duration: 1.5, ease: "power2.out", clearProps: "filter" },
+          0.95,
         )
         .from(
           '[data-hero="cta"]',
-          { opacity: 0, y: 22, scale: 0.96, duration: 0.9, ease: "power3.out" },
-          0.95,
+          { opacity: 0, y: 22, scale: 0.96, duration: 1.5, ease: "power3.out" },
+          1.2,
         );
     }, rootRef);
 
