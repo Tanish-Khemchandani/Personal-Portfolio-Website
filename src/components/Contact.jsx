@@ -79,7 +79,7 @@ export default function Contact() {
       num="07"
       title="Contact"
       center
-      subtitle="Drop me a line — it lands straight in my inbox, and every message gets its own subject line so nothing gets lost."
+      subtitle="Tell me what you're building. It lands straight in my inbox, and every message gets its own subject line — I do like a tidy detail."
     >
       <div className="glass-panel contact-card w-full max-w-2xl mx-auto rounded-[28px] p-6 sm:p-10 relative">
         {status === "sent" ? (

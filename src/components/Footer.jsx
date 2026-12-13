@@ -49,7 +49,8 @@ export default function Footer() {
             </a>
             <p className="mt-5 text-ink-dim text-base leading-[1.75] max-w-100">
               MERN stack developer in Vadodara, building full-stack web apps from the
-              database to the last border radius. Open to full-time roles and freelance builds.
+              database to the last border radius. Open to full-time roles — and to a good
+              conversation.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
