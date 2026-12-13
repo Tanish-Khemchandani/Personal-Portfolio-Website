@@ -940,11 +940,11 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     backdrop-filter: blur(16px) saturate(170%);
   }
-  /* the cards are nearly full-bleed at this width, so the blur samples almost
-     nothing and costs a re-filter per frame — the pane keeps its tint and rim */
+  /* a light frost on phones: the desktop 14px is too heavy for a phone GPU over
+     a live field, but a clear pane looked flat beside the rest of the page */
   .glass-panel {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+    backdrop-filter: blur(8px) saturate(130%);
   }
 }
 
