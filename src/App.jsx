@@ -13,11 +13,14 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FluidFieldBackground from "./components/FluidFieldBackground";
 import useSmoothScroll from "./useSmoothScroll";
+import useIsDesktop from "./useIsDesktop";
 
 function App() {
   const [entered, setEntered] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
+  // phones get a still tinted field instead of the shader
+  const isDesktop = useIsDesktop();
 
   // Smooth scrolling is on from the moment the visitor enters, not only after
   // the splash clears — the wheel is damped before the first section is even
@@ -49,7 +52,7 @@ function App() {
   return (
     <>
       {showSplash && <Splash />}
-      <FluidFieldBackground />
+      {isDesktop ? <FluidFieldBackground /> : <div aria-hidden="true" className="mobile-field" />}
       <Navbar />
       <Hero ready={heroReady} />
       <About />

@@ -94,7 +94,7 @@ export default function Hero({ ready }) {
     <header
       id="top"
       ref={rootRef}
-      className="flex items-center relative overflow-hidden py-20 sm:py-24 lg:py-28 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)]"
+      className="hero-block flex items-center relative overflow-hidden py-20 sm:py-24 lg:py-28 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)]"
     >
       <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24 relative z-1 text-center">
 

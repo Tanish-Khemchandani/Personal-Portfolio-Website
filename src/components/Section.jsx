@@ -4,7 +4,7 @@ export default function Section({ id, num, title, subtitle, center = false, chil
   return (
     <section
       id={id}
-      className="min-h-[100svh] flex items-center border-t border-line relative py-16 sm:py-20"
+      className="section-block min-h-[100svh] flex items-center border-t border-line relative py-16 sm:py-20"
     >
       <div className="w-full px-6 sm:px-10 lg:px-16 relative z-1">
         <Reveal>

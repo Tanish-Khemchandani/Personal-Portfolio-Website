@@ -904,10 +904,52 @@ html[data-magicui-theme-vt="active"]::view-transition-old(root) {
    conic gradient every frame. On a phone the cards are nearly full-bleed, so
    the lens has almost nothing to sample and the glow reads the same without the
    animation — dropping both is the single biggest scroll win on mobile. */
-@media (max-width: 767px) {
-  .glass-footer {
-    --footer-wave: 230px;
+/* ---------- phones and tablets: the page stays short and still ----------
+   Everything that has to be recomputed while the page moves is off below
+   1024px: no shader, no rolling sea, no orb loops. The tinted field that
+   replaces the shader is a still gradient, so the background is painted once. */
+@media (max-width: 1023px) {
+  .footer-wave {
+    display: none;
   }
+  .glass-footer {
+    /* no sea to reserve room for */
+    --footer-wave: 0px;
+  }
+}
+
+.mobile-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 62% at 50% -12%, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent 64%),
+    radial-gradient(140% 72% at 50% 112%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 68%),
+    var(--color-bg);
+}
+
+/* ---------- desktop: a longer page ----------
+   Each section held exactly one screen, which made the page feel like seven
+   cards flipping past. On a desktop there is room to let a section breathe, so
+   each holds one screen plus a quarter and carries more space at the top and
+   bottom: the same content, read at a calmer pace, and a longer scroll. Small
+   screens keep the single-screen sections so nothing has to be scrolled past to
+   reach the next section. */
+@media (min-width: 1024px) {
+  .section-block {
+    min-height: 126svh;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+  .hero-block {
+    min-height: calc(118svh - 4rem);
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+@media (max-width: 767px) {
   .glass-nav {
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     backdrop-filter: blur(16px) saturate(170%);

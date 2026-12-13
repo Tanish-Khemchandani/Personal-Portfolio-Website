@@ -28,7 +28,7 @@ export default function BrandOrb({ mode, size = 40, className = "" }) {
       drawMark(ctx, size, tSec, mini, cfg);
     };
 
-    if (reduced) {
+    if (reduced || window.innerWidth < 1024) {
       frame(1.2);
       return;
     }
