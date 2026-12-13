@@ -48,8 +48,8 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-5 text-ink-dim text-base leading-[1.75] max-w-100">
-              Software developer in Vadodara, building with the MERN stack. Open to
-              full-time opportunities and always up for something worth building.
+              MERN stack developer in Vadodara, building full-stack web apps from the
+              database to the last border radius. Open to full-time roles and freelance builds.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a

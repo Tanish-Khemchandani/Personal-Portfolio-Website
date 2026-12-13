@@ -1,10 +1,10 @@
 export const experience = [
   {
-    date: "Jun 2026 — Present",
-    role: "MERN Stack Development Intern",
+    date: "Jun — Nov 2026",
+    role: "MERN Stack Developer — Internship",
     org: "Hyunix Technologies · Vadodara",
-    desc: "Applying and expanding skills in MongoDB, Express.js, React.js, and Node.js while gaining hands-on experience, learning industry best practices, and contributing to real-world projects.",
-    tags: ["MongoDB", "Express.js", "React.js", "Node.js"],
+    desc: "Six months of full-stack work on real projects: React interfaces on Express REST APIs, MongoDB schemas, and responsive layouts — taken from first idea through to deployment. Worked to industry practice for code standards, version control and review.",
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "REST API"],
   },
   {
     date: "Mar 2026",
@@ -18,16 +18,16 @@ export const experience = [
 
 export const skills = [
   {
-    title: "WEB DEVELOPMENT",
-    items: ["React.js", "Node.js / Express.js", "MongoDB", "Tailwind CSS"],
+    title: "FRONT END",
+    items: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5 & CSS3", "Vite"],
   },
   {
-    title: "SOFTWARE & TOOLS",
-    items: ["Software Development", "Web Development", "Digital Marketing Fundamentals"],
+    title: "BACK END",
+    items: ["Node.js", "Express.js", "MongoDB & Mongoose", "REST APIs", "JWT Authentication"],
   },
   {
-    title: "ANALYSIS",
-    items: ["Data Visualization", "Stock Market Analysis"],
+    title: "TOOLS & PRACTICE",
+    items: ["Git & GitHub", "Postman", "Responsive UI", "Deployment (Render, Cloudflare)", "Data Visualization"],
   },
 ];
 
@@ -59,6 +59,7 @@ export const projects = [
 ];
 
 export const certifications = [
+  "MERN Stack Development — Hyunix Technologies",
   "Front-End Software Engineering Job Simulation",
   "Data Analyst — Job Simulation",
   "Computer Basics and Tally ERP 9 with GST",

@@ -6,15 +6,15 @@ export default function About() {
     <Section id="about" num="01" title="About">
       <div className="glass-panel rounded-[32px] p-7 sm:p-9">
         <p className="text-ink-dim text-lg max-w-160 leading-[1.8]">
-          I hold a <strong className="text-ink font-semibold">Bachelor of Computer Applications</strong> from
-          <b> The Maharaja Sayajirao University of Baroda</b>, and I'm currently working as a{" "}
-          <strong className="text-ink font-semibold">Software Development Intern at Hyunix Technologies</strong>,
-          building hands-on experience with the MERN stack.
+          I'm a <strong className="text-ink font-semibold">MERN stack developer</strong> in Vadodara. I build
+          web products end to end — React on the front, Node.js and Express on the server, MongoDB for the data,
+          and the deploy that puts it live. I spent six months at{" "}
+          <b>Hyunix Technologies</b> doing exactly that on real projects, and I've taken client work live since.
         </p>
         <p className="text-ink-dim text-lg max-w-160 leading-[1.8] mt-4">
-          I believe in learning in plain language and putting it straight into practice — the goal is always
-          tangible, working outcomes over theory for its own sake. Alongside development, I'm genuinely interested in
-          technology and management, and I'm always looking for the next thing to build or learn.
+          I like small, readable code and interfaces that hold up on a phone as well as a desktop. I test what I
+          build, keep it in Git, and take a feature from a rough idea to something a real user can click. When I hit
+          a problem worth solving, I would rather build the solution than read about it.
         </p>
         <div className="flex flex-wrap gap-2.5 mt-7">
           {languages.map((l) => (

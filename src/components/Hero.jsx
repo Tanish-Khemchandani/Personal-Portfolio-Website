@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import BlurCycle from "./BlurCycle";
 
-const phrases = ["MERN Stack.", "Perfection.", "Creativity."];
+const phrases = ["React.", "Node.js.", "MongoDB."];
 const NAME = "Tanish Khemchandani";
 
 /**
@@ -98,6 +98,17 @@ export default function Hero({ ready }) {
     >
       <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24 relative z-1 text-center">
 
+        {/* Role */}
+        <div className="hero-kicker-mask">
+          <p
+            data-hero="role"
+            className="font-mono text-accent uppercase font-semibold mb-4 sm:mb-5"
+            style={{ fontSize: "clamp(12px,1.1vw,14px)", letterSpacing: "0.3em" }}
+          >
+            MERN Stack Developer
+          </p>
+        </div>
+
         {/* Name */}
         <h1
           data-hero="name"
@@ -134,8 +145,8 @@ export default function Hero({ ready }) {
 
         {/* Bio paragraph */}
         <p data-hero="bio" className="text-ink-dim max-w-135 mx-auto text-lg">
-          Recent BCA graduate and Software Development Intern, currently working across MongoDB, Express,
-          React and Node — turning academic foundations into real, working products.
+Full-stack developer in Vadodara. I build products end to end — React interfaces, Node and
+          Express APIs, MongoDB data — and take them from first idea to a live deploy.
         </p>
 
         {/* CTA */}
