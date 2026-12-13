@@ -35,10 +35,18 @@ export default function Hero({ ready }) {
       const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
       timelineRef.current = tl;
 
-      // words are pulled up from behind their mask
+      // the name arrives from below the fold: it starts a little past the
+      // bottom edge of the hero, oversized, and settles up into place as it
+      // shrinks back to its setting — a zoom that lands rather than a slide
       tl.from(
-        ".hero-word",
-        { yPercent: 118, duration: 1.7, stagger: 0.12 },
+        ".hero-mask",
+        {
+          y: () => window.innerHeight * 0.55,
+          scale: 1.22,
+          opacity: 0,
+          duration: 1.9,
+          ease: "expo.out",
+        },
         0,
       )
         // the setting itself: wide tracking squeezing back to the resting fit
