@@ -485,8 +485,6 @@ html.lenis body {
   --glass-tint-b: 4%;
   --glass-tint-c: 6%;
   --glass-liquid: color-mix(in srgb, var(--color-accent) 5%, transparent);
-  /* the light pooling at the top of a bead of water — red on white, white on black */
-  --glass-sheen: color-mix(in srgb, var(--color-accent) 6%, transparent);
 }
 .dark {
   --glass-edge: color-mix(in srgb, #ffffff 20%, transparent);
@@ -499,16 +497,12 @@ html.lenis body {
   --glass-tint-b: 2%;
   --glass-tint-c: 3.5%;
   --glass-liquid: color-mix(in srgb, var(--color-accent) 8%, transparent);
-  --glass-sheen: rgba(255, 255, 255, 0.09);
 }
 
 .glass-panel {
   position: relative;
   isolation: isolate;
   background:
-    /* the highlight a water bead catches at its top, off the centre so the
-       pane reads as a curved surface rather than a flat rectangle */
-    radial-gradient(72% 58% at 28% 0%, var(--glass-sheen), transparent 64%),
     /* warm light pooling where the liquid settles, at the bottom of the pane */
     radial-gradient(120% 80% at 50% 118%, var(--glass-liquid), transparent 62%),
     linear-gradient(
@@ -522,10 +516,7 @@ html.lenis body {
      every edge made the pane read as two surfaces — a lighter middle floating
      in a darker frame. A single outer shadow and one lit top hairline keep the
      card legible over the background without drawing that seam. */
-  box-shadow:
-    0 22px 55px -30px rgba(150, 0, 0, 0.55),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim);
+  box-shadow: 0 22px 55px -30px rgba(150, 0, 0, 0.55);
   /* Water-drop frosting: a small blur so the fluid reads as if seen through a
      bead, not a grey sheet. It is deliberately weak (3px): the cost of a
      backdrop filter climbs with the radius, and a heavy blur over the moving
@@ -542,10 +533,7 @@ html.lenis body {
   transform-origin: center;
 }
 .dark .glass-panel {
-  box-shadow:
-    0 26px 62px -30px rgba(201, 0, 0, 0.42),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim);
+  box-shadow: 0 26px 62px -30px rgba(201, 0, 0, 0.42);
 }
 /* ---------- hero name: masked word entrance ----------
    Each word is its own inline-block inside a clip, so GSAP can pull it up from
@@ -579,17 +567,13 @@ html.lenis body {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--color-accent) 16%, transparent),
     0 30px 74px -26px rgba(201, 0, 0, 0.72),
-    0 16px 38px -18px rgba(201, 0, 0, 0.42),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim);
+    0 16px 38px -18px rgba(201, 0, 0, 0.42);
 }
 .dark .glass-panel:not(form):hover {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent),
     0 34px 80px -24px rgba(232, 0, 0, 0.6),
-    0 18px 44px -18px rgba(201, 0, 0, 0.5),
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-rim-dim);
+    0 18px 44px -18px rgba(201, 0, 0, 0.5);
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-panel:not(form):hover {
@@ -602,8 +586,7 @@ html.lenis body {
   /* keeps the liquid-glass rim when the red glow takes over the outer shadow */
   box-shadow:
     0 0 24px -8px rgba(193,18,31,0.45),
-    0 8px 30px -12px rgba(150, 0, 0, 0.35),
-    inset 0 1px 0 var(--glass-rim);
+    0 8px 30px -12px rgba(150, 0, 0, 0.35);
   transition: box-shadow 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 1.2s ease;
   transform-origin: center;
@@ -613,8 +596,7 @@ html.lenis body {
   box-shadow:
     0 0 56px -6px rgba(201, 0, 0, 0.72),
     0 20px 48px -12px rgba(175, 0, 0, 0.5),
-    0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
-    inset 0 1px 0 var(--glass-rim);
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent);
   transform: translateY(-2px) scale(1.005);
 }
 /* The roaming ring that used to live here was a conic-gradient repainted
@@ -701,11 +683,11 @@ html.lenis body {
 
 /* ---------- desktop nav: sliding pill indicator ----------
    --pos is driven by React (hover → section index, leave → active index).
-   --count is the number of links (7). The pill width is computed from that. */
+   --count is the number of links. The pill width is computed from that. */
 .nav-pill {
   --c: var(--color-accent);
   --pos: 0;
-  --count: 7;
+  --count: 6;
   position: relative;
   isolation: isolate;
   padding: 0.28em;

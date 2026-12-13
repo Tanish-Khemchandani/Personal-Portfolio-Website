@@ -5,7 +5,8 @@ import tkLogo from "../assets/tk-logo.png";
 import useActiveSection from "../useActiveSection";
 import AnimatedThemeToggler from "./AnimatedThemeToggler";
 
-const links = ["about", "experience", "skills", "projects", "certifications", "education", "contact"];
+// contact is not listed: the "say hi" button already goes there
+const links = ["about", "experience", "skills", "projects", "certifications", "education"];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
